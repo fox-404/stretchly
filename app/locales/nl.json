@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini pauze in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lange pauze in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Pauzes hervatten",
-    "downloadLatestVersion": "Download de laatste versie",
     "toLongBreak": "Lange pauze",
     "toMiniBreak": "Mini pauze",
     "skipToTheNext": "Ga naar de volgende",
@@ -19,7 +18,6 @@
     "cancel": "Annuleer",
     "preferences": "Instellingen",
     "advancedPreferences": "Geavanceerde instellingen",
-    "syncPreferences": "Sync. voorkeuren",
     "restoreDefaults": "Standaard instellingen herstellen"
   },
   "break": {
@@ -89,14 +87,12 @@
     "about": {
       "tagline": "Pauze herinnering app",
       "version": "Versie ",
-      "latestVersion": "Laatste versie ",
       "learnMore": "Om meer te leren over de mogelijkheden van Stretchly, een tutorial te bekijken, de nieuwste versie te downloaden of om contact met ons op te nemen, ",
       "ourWebsite": "bezoek onze website",
       "dot": ".",
       "developedBy": "Ontwikkeld door",
       "janH": "Jan Hovancik",
-      "designedBy": "Pictogram en UI ontwerp door Colin Shanley",
-      "checkNewVersion": "Controleer automatisch voor updates"
+      "designedBy": "Pictogram en UI ontwerp door Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Hou je van Stretchly?",
@@ -116,8 +112,6 @@
     "notificationsInfo": "Systeem notificatie die word vertoond voor de pauzes zodat je jezelf kan voorbereiden.",
     "beforeLongBreak": "Lange Pauze:",
     "beforeMiniBreak": "Mini Pauze:",
-    "newVersion": "Nieuwe versie:",
-    "newVersionNotification": "Notificeer mij wanneer er een nieuwe versie beschikbaar is",
     "customIdeas": "Aangepaste ideeën:",
     "customIdeasInfo": "Geeft je de mogelijkheid om aangepaste pauze ideeën te gebruiken door een configuratie bestand te bewerken (Voor gevorderde gebruikers.)",
     "useIdeasFromSettings": "Gebruik pauze ideeën van een configuratie bestand",
@@ -180,9 +174,7 @@
     "remaining": "{{count}} te gaan",
     "inAbout": "in ongeveer {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Nieuwe versie beschikbaar!"
-  },
+  "process": {},
   "welcome": {
     "title": "Welkom bij Stretchly",
     "breakTimeReminderApp": "Pauze herinnering app",

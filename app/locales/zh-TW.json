@@ -4,7 +4,6 @@
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} })後小休息",
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} })後長休息",
     "resumingBreaks": "正在繼續休息",
-    "downloadLatestVersion": "下載最新版本",
     "toLongBreak": "長休息",
     "toMiniBreak": "小休息",
     "skipToTheNext": "跳到下次休息",
@@ -19,8 +18,7 @@
     "continue": "繼續",
     "cancel": "取消",
     "preferences": "偏好設定",
-    "advancedPreferences": "進階偏好設定",
-    "syncPreferences": "同步偏好設定"
+    "advancedPreferences": "進階偏好設定"
   },
   "break": {
     "postpone": "延後此休息",
@@ -89,14 +87,12 @@
     "about": {
       "tagline": "休息提醒軟體",
       "version": "版本 ",
-      "latestVersion": "最新版 ",
       "learnMore": "如要深入了解 Stretchly 的功能，請查看教學文件、下載最新版或聯絡我們尋求支援， ",
       "ourWebsite": "造訪我們的網站",
       "dot": ".",
       "developedBy": "開發自",
       "janH": "Jan Hovancik",
-      "designedBy": "圖示與使用者介面由 Colin Shanley 設計",
-      "checkNewVersion": "自動檢查 App 更新"
+      "designedBy": "圖示與使用者介面由 Colin Shanley 設計"
     },
     "heart": {
       "loveStretchly": "喜歡您的 Stretchly 嗎？",
@@ -116,8 +112,6 @@
     "notificationsInfo": "在休息前顯示系統通知，以讓您準備好休息。",
     "beforeLongBreak": "長休息：",
     "beforeMiniBreak": "小休息：",
-    "newVersion": "新版本：",
-    "newVersionNotification": "有新版本可用時通知",
     "customIdeas": "自訂點子：",
     "customIdeasInfo": "讓您能藉由編輯設定檔來使用自訂休息點子（進階使用者）",
     "useIdeasFromSettings": "使用設定檔中的休息點子",
@@ -174,9 +168,7 @@
     "remaining": "還有 {{count}}",
     "inAbout": "大約 {{count}}後"
   },
-  "process": {
-    "newVersionAvailable": "有新版可用！"
-  },
+  "process": {},
   "welcome": {
     "title": "歡迎使用 Stretchly",
     "breakTimeReminderApp": "休息提醒軟體",

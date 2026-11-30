@@ -2,7 +2,6 @@
   "main": {
     "toolTipHeader": "Stretchly - prisimink pertraukėles",
     "resumingBreaks": "Pertraukėlė tęsiasi",
-    "downloadLatestVersion": "Atsisiųsti naujausią versiją",
     "skipToTheNext": "Praleisti iki kitos",
     "resume": "Tęsti",
     "pause": "Sustabdyti",
@@ -11,7 +10,6 @@
     "resetBreaks": "Atstatyti pertraukėles",
     "quitStretchly": "Išjungti Stretchly",
     "preferences": "Nuostatos",
-    "syncPreferences": "Sinchronizavimo nuostatos",
     "advancedPreferences": "Išplėstinės nuostatos",
     "cancel": "Atšaukti",
     "continue": "Tęsti",
@@ -54,9 +52,7 @@
       "developedBy": "Sukūrė",
       "dot": ".",
       "ourWebsite": "apsilankykite mūsų svetainėje",
-      "latestVersion": "Naujausia versija ",
       "version": "Versija ",
-      "checkNewVersion": "Automatiškai tikrinti, ar yra programos atnaujinimų",
       "learnMore": "Jei norite sužinoti daugiau apie Stretchly funkcijas, peržiūrėkite pamoką, atsisiųskite naujausią versiją arba susisiekite su mumis dėl pagalbos, "
     },
     "schedule": {
@@ -105,9 +101,7 @@
       "loveStretchly": "Ar patinka Stretchly?"
     }
   },
-  "process": {
-    "newVersionAvailable": "Pasiekiama nauja versija!"
-  },
+  "process": {},
   "welcome": {
     "title": "Jus sveikina Stretchly",
     "breakTimeReminderApp": "Prisimink pertraukėles",
@@ -123,7 +117,6 @@
     "4": "Penktas ekranas",
     "volume": "Garsumas:",
     "breakWindowWidth": "Plotis:",
-    "newVersionNotification": "Pranešti atsiradus naujai versijai",
     "beforeLongBreak": "Ilga pertrauka:",
     "sounds": "Garsai:",
     "breakWindowHeight": "Aukštis:",
@@ -143,7 +136,6 @@
     "postponableFor": "Atidedama:",
     "breakPostponeInfo": "Jei įgalinta pagrindinėse nuostatose, galite atidėti pertraukėles. Šie parametrai leidžia nurodyti, kada, kiek laiko ir kiek kartų galite atidėti pertraukėlę.",
     "breakPostpone": "Pertraukų atidėjimas:",
-    "newVersion": "Nauja versija:",
     "notificationsInfo": "Sistemos pranešimas rodomas prieš pertraukėles, kad galėtumėte jam pasiruošti.",
     "notifications": "Pranešimai apie pertraukėles:",
     "title": "Išplėstinės nuostatos",

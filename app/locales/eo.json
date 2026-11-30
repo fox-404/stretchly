@@ -4,7 +4,6 @@
     "miniBreakIn": "Paŭzeto post $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Longa Paŭzo post $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Daŭrigi paŭzojn",
-    "downloadLatestVersion": "Elŝuti la plej freŝan version",
     "toLongBreak": "Longa Paŭzo",
     "toMiniBreak": "Paŭzeto",
     "skipToTheNext": "Iri al la sekva",
@@ -19,8 +18,7 @@
     "continue": "Daŭrigi",
     "cancel": "Nuligi",
     "preferences": "Agordoj",
-    "advancedPreferences": "Altnivelaj agordoj",
-    "syncPreferences": "Sinkronigi Agordojn"
+    "advancedPreferences": "Altnivelaj agordoj"
   },
   "break": {
     "postpone": "Prokrasti ĉi tiun paŭzon",
@@ -89,14 +87,12 @@
     "about": {
       "tagline": "La aplikaĵo por memorigi pri paŭzoj",
       "version": "Versio ",
-      "latestVersion": "Plej freŝa versio ",
       "learnMore": "Por lerni pli pri ebloj de Stretchly, spekti instruilon, elŝuti la plej freŝan version, aŭ kontakti nin por subteno, ",
       "ourWebsite": "visitu nian retejon",
       "dot": ".",
       "developedBy": "Programis de",
       "janH": "Jan Hovancik",
-      "designedBy": "Bildsimbolo kaj interfaca aspektigo de Colin Shanley",
-      "checkNewVersion": "Aŭtomate kontroli ĝisdatigojn de la programo"
+      "designedBy": "Bildsimbolo kaj interfaca aspektigo de Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Ĉu vi amas vian Stretchly?",
@@ -116,8 +112,6 @@
     "notificationsInfo": "Sistema sciigo aperas antaŭ paŭzoj por permesi vin pretigi.",
     "beforeLongBreak": "Longa Paŭzo:",
     "beforeMiniBreak": "Paŭzeto:",
-    "newVersion": "Freŝa versio:",
-    "newVersionNotification": "Sciigi kiam freŝa versio haveblas",
     "customIdeas": "Propraj ideoj:",
     "customIdeasInfo": "Vi povas uzi vian propran paŭzajn ideojn se vi redaktas agordan dosieron. (Por altnivelaj uzantoj.)",
     "useIdeasFromSettings": "Uzi paŭzajn ideojn el agorda dosiero",
@@ -180,9 +174,7 @@
     "remaining": "{{count}} restas",
     "inAbout": "post ĉirkaŭ {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Freŝa versio haveblas!"
-  },
+  "process": {},
   "welcome": {
     "title": "Bonvenon al Stretchly",
     "breakTimeReminderApp": "La aplikaĵo por memorigi pri paŭzoj",

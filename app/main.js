@@ -18,7 +18,7 @@ import humanizeDuration from 'humanize-duration'
 
 import {
   canPostpone, canSkip, formatTimeRemaining,
-  minutesRemaining, insideWindowsStore, insideFlatpak, insideSnap, insideWindowsPortable,
+  minutesRemaining, insideWindowsStore, insideFlatpak, insideWindowsPortable,
   shouldRelaunchWithX11, shouldSuggestX11OnWayland
 } from './utils/utils.js'
 import IdeasLoader from './utils/ideasLoader.js'
@@ -33,9 +33,28 @@ import defaultSettings from './utils/defaultSettings.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
 
+// 本地修改版：默认使用自身 exe 目录下的 user-data，与另行安装的正版 Stretchly 数据隔离，
+// 避免单实例锁互相转发、设置串号。仅在独立运行目录（存在 Stretchly.exe）时启用，
+// 源码目录直接跑 npm start / dev 时不触发，保持原行为。
+{
+  let dataDir = process.env.STRETCHLY_USER_DATA_DIR
+  if (!dataDir) {
+    try {
+      const appPath = app.getAppPath()
+      const installDir = dirname(dirname(appPath))
+      if (existsSync(join(installDir, 'Stretchly.exe'))) {
+        dataDir = join(installDir, 'user-data')
+      }
+    } catch {}
+  }
+  if (dataDir) {
+    if (!existsSync(dataDir)) mkdirSync(dataDir, { recursive: true })
+    app.setPath('userData', dataDir)
+  }
+}
+
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
-const syncPreferencesUrl = new URL('https://my.stretchly.net/app/v2')
 
 let handlingUncaughtException = false
 process.on('uncaughtException', (err, _) => {
@@ -85,13 +104,11 @@ let longBreakWins = null
 let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
-let syncPreferencesWin = null
 let settings
 let pausedForSuspendOrLock = false
 let nextIdea = null
 let lastBreak = null
 let danger = 0
-let updateChecker
 let currentTrayIconPath = null
 let currentTrayMenuTemplate = null
 let trayUpdateIntervalObj = null
@@ -111,18 +128,6 @@ log.initialize({ preload: true })
 if (process.platform === 'win32' && !insideWindowsStore() && app.isPackaged) {
   app.setAppUserModelId('net.hovancik.stretchly')
 }
-
-const global = {
-  isNewVersion: false
-}
-
-ipcMain.on('set-global-value', (event, name, value) => {
-  global[name] = value
-})
-
-ipcMain.handle('get-global-value', (event, name) => {
-  return global[name]
-})
 
 const commandLineArguments = process.argv
   .slice(app.isPackaged ? 1 : 2)
@@ -310,14 +315,6 @@ async function initialize (isAppStart = true) {
             log.info('Stretchly: removing showBreakActionsInStrictMode')
           } else {
             log.info('Stretchly: not migrating showBreakActionsInStrictMode')
-          }
-        },
-        '1.18.2': store => {
-          if (insideFlatpak() || insideWindowsStore() || insideSnap()) {
-            if (!store.get('disableAppUpdateFeatures')) {
-              store.set('disableAppUpdateFeatures', true)
-              log.info('Stretchly: setting disableAppUpdateFeatures to true because we are in Flatpak/Windows Store/Snap build')
-            }
           }
         },
         '1.19.0': store => {
@@ -715,7 +712,6 @@ function windowIconPath () {
 
 function startProcessWin () {
   if (processWin) {
-    planVersionCheck()
     return
   }
   const modalPath = 'file://' + join(__dirname, '/process.html')
@@ -730,9 +726,6 @@ function startProcessWin () {
     }
   })
   processWin.webContents.loadURL(modalPath)
-  processWin.webContents.once('ready-to-show', () => {
-    planVersionCheck()
-  })
 }
 
 function createWelcomeWindow (isAppStart = true) {
@@ -790,59 +783,6 @@ function createAdvancedPreferencesWindow () {
   advancedPreferencesWin.once('closed', () => {
     advancedPreferencesWin = null
   })
-}
-
-function createSyncPreferencesWindow () {
-  if (syncPreferencesWin) {
-    syncPreferencesWin.show()
-    return
-  }
-
-  syncPreferencesWin = new BrowserWindow({
-    show: false,
-    autoHideMenuBar: true,
-    width: 1000,
-    height: 700,
-    icon: windowIconPath(),
-    x: displayManager.getDisplayX(),
-    y: displayManager.getDisplayY(),
-    backgroundColor: 'whitesmoke',
-    webPreferences: {
-      preload: join(__dirname, './electron-bridge.mjs'),
-      sandbox: false
-    }
-  })
-  syncPreferencesWin.webContents.loadURL(syncPreferencesUrl.href)
-
-  syncPreferencesWin.once('closed', () => {
-    syncPreferencesWin = null
-  })
-
-  syncPreferencesWin.once('ready-to-show', () => {
-    syncPreferencesWin.center()
-    syncPreferencesWin.show()
-  })
-}
-
-function planVersionCheck (seconds = 1) {
-  if (settings.get('disableAppUpdateFeatures')) return
-  if (updateChecker) {
-    clearTimeout(updateChecker)
-    updateChecker = null
-  }
-  updateChecker = setTimeout(checkVersion, seconds * 1000)
-}
-
-function checkVersion () {
-  if (settings.get('disableAppUpdateFeatures')) return
-  if (settings.get('checkNewVersion')) {
-    processWin.webContents.send('check-version',
-      `v${app.getVersion()}`,
-      settings.get('notifyNewVersion'),
-      settings.get('silentNotifications')
-    )
-    planVersionCheck(3600 * 48)
-  }
 }
 
 function startMiniBreakNotification () {
@@ -927,7 +867,8 @@ function startMiniBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage,
+      settings.get('snoozeEnabled'), settings.get('snoozeTime')]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1098,7 +1039,8 @@ function startLongBreak () {
     }
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
-      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage]
+      calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage,
+      settings.get('snoozeEnabled'), settings.get('snoozeTime')]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1306,6 +1248,20 @@ function postponeLongBreak () {
   longBreakWins = breakComplete(false, longBreakWins, 'long')
   breakPlanner.postponeCurrentBreak()
   log.info('Stretchly: postponing Long break')
+  updateTray()
+}
+
+function snoozeMiniBreak () {
+  miniBreakWins = breakComplete(false, miniBreakWins, 'mini')
+  breakPlanner.snoozeCurrentBreak()
+  log.info('Stretchly: snoozing Mini break')
+  updateTray()
+}
+
+function snoozeLongBreak () {
+  longBreakWins = breakComplete(false, longBreakWins, 'long')
+  breakPlanner.snoozeCurrentBreak()
+  log.info('Stretchly: snoozing Long break')
   updateTray()
 }
 
@@ -1524,17 +1480,6 @@ function updateTray () {
 function getTrayMenuTemplate () {
   const trayMenu = []
 
-  if (!settings.get('disableAppUpdateFeatures') && global.isNewVersion) {
-    trayMenu.push({
-      label: i18next.t('main.downloadLatestVersion'),
-      click: function () {
-        shell.openExternal('https://hovancik.net/stretchly/downloads')
-      }
-    }, {
-      type: 'separator'
-    })
-  }
-
   const statusMessage = new StatusMessages({
     breakPlanner,
     settings,
@@ -1640,12 +1585,6 @@ function getTrayMenuTemplate () {
       createAdvancedPreferencesWindow()
     }
   }, {
-    label: i18next.t('main.syncPreferences'),
-    visible: !settings.get('hideSyncPreferences'),
-    click: function () {
-      createSyncPreferencesWindow()
-    }
-  }, {
     type: 'separator'
   }, {
     label: i18next.t('main.quitStretchly'),
@@ -1689,6 +1628,16 @@ ipcMain.on('postpone-mini-break', function (event, source = 'button') {
 ipcMain.on('postpone-long-break', function (event, source = 'button') {
   log.info(`Stretchly: postponement requested during Long break (source: ${source})`)
   postponeLongBreak()
+})
+
+ipcMain.on('snooze-mini-break', function (event, source = 'button') {
+  log.info(`Stretchly: snooze requested during Mini break (source: ${source})`)
+  snoozeMiniBreak()
+})
+
+ipcMain.on('snooze-long-break', function (event, source = 'button') {
+  log.info(`Stretchly: snooze requested during Long break (source: ${source})`)
+  snoozeLongBreak()
 })
 
 ipcMain.on('finish-mini-break', function (event, shouldPlaySound, manualAwaiting, source = 'button') {
@@ -1824,17 +1773,6 @@ ipcMain.on('open-preferences', function (event) {
 
 ipcMain.handle('current-settings', (event) => {
   return settings.store
-})
-
-ipcMain.handle('restore-remote-settings', (event, remoteSettings) => {
-  if (event.senderFrame !== syncPreferencesWin?.webContents.mainFrame ||
-      event.senderFrame?.origin !== syncPreferencesUrl.origin) {
-    log.error(`Stretchly: rejected preferences restore from origin ${event.senderFrame?.origin ?? 'unknown'}`)
-    throw new Error('Only the Stretchly Sync page can restore preferences')
-  }
-  log.info('Stretchly: restoring remote settings')
-  settings.store = remoteSettings
-  return initialize(false)
 })
 
 ipcMain.handle('i18next-translate', (event, key, options) => {

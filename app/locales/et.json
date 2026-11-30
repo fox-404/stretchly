@@ -204,9 +204,7 @@
       "designedBy": "Ikoonide ja kasutajaliidese disain Colin Shanley poolt",
       "dot": ".",
       "tagline": "Pausiaegade meeldetuletusrakendus",
-      "checkNewVersion": "Rakenduse uuenduste automaatne kontroll",
       "version": "Versioon ",
-      "latestVersion": "Uusim versioon ",
       "learnMore": "Et rohkem teada saada Stretchly funktsioonidest, vaata õpetust, laadi alla uusim versioon või võta meiega ühendust toe saamiseks, ",
       "janH": "Jan Hovancik"
     },
@@ -238,28 +236,27 @@
     }
   },
   "advancedPreferences": {
+    "0": "Esimene monitor",
+    "1": "Teine monitor",
+    "2": "Kolmas monitor",
+    "3": "Neljas monitor",
+    "4": "Viies monitor",
     "breakWindowHeight": "Kõrgus:",
     "longBreakStartSound": "Anna pika pausi alguses heliga märku",
     "customIdeasInfo": "Võimaldab kasutada kohandatud pausiideid, muutes konfiguratsioonifaili. (Kogenenud kasutajatele.)",
     "showBreaksAsRegularWindowsTitle": "Toimi nagu tavaline aken:",
     "pauseAfter": "Paus pärast:",
     "customIdeas": "Kohandatud ideed:",
-    "newVersion": "Uus versioon:",
-    "4": "Viies monitor",
     "screen": "Monitor pauside jaoks:",
     "showTrayIcon": "Kuva süsteemisalve ikoon",
     "title": "Täpsemad seaded",
     "appearance": "Kujundus:",
-    "newVersionNotification": "Teavita kui uus versioon on saadaval",
-    "1": "Teine monitor",
     "welcomeWindow": "Tervitusaken:",
     "showCurrentTimeInBreaks": "Kuva pausiaknas praegune kohalik aeg",
     "dark": "Tume",
-    "2": "Kolmas monitor",
     "longBreaks": "Pikad pausid:",
     "toShowTrayIcon": "Kuva Stretchly ikoon süsteemisalves",
     "naturalBreaksInfo": "Kui peamistes eelistustes on süsteemi passiivsuse jälgimine lubatud, saate määrata, mis aja möödudes pausid peatada.",
-    "3": "Neljas monitor",
     "showWelcomeWindow": "Kuva tervitusaken järgmisel käivitamisel",
     "breakWindowSize": "Pausiakna suurus",
     "miniBreakStartSound": "Anna heliga märku lühikese pausi alguses",
@@ -287,7 +284,6 @@
     "primary": "Peamisel monitoril",
     "notificationsInfo": "Süsteemi märguanne kuvatakse enne pause, et saaksite selleks valmistuda.",
     "maxPostpones": "Maksimaalne edasilükkamiste arv:",
-    "0": "Esimene monitor",
     "cursor": "Järgne kursorile",
     "opacityInfo": "Milline peaks pausi teavitusaken olema?",
     "pauseUntilMorningInfo": "Määrake, millise kellaajani funktsioon \"Peata hommikuni\" peaks peatuma.",
@@ -455,10 +451,8 @@
   },
   "main": {
     "skipToTheNext": "Liigu järgmisele",
-    "downloadLatestVersion": "Lae alla uusim versioon",
     "toLongBreak": "Pikk paus",
     "restoreDefaults": "Taasta vaikesätted",
-    "syncPreferences": "Sünkroniseerimise seaded",
     "preferences": "Eelistused",
     "pause": "Peata pausid",
     "continue": "Jätka",
@@ -506,7 +500,5 @@
     "postpone": "Lükka see paus edasi",
     "finish": "Lõpeta see paus"
   },
-  "process": {
-    "newVersionAvailable": "Uus versioon on saadaval!"
-  }
+  "process": {}
 }

@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini break in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Long break in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Resuming breaks",
-    "downloadLatestVersion": "Download latest version",
     "toLongBreak": "Long break",
     "toMiniBreak": "Mini break",
     "skipToTheNext": "Skip to the next",
@@ -19,14 +18,14 @@
     "continue": "Continue",
     "cancel": "Cancel",
     "preferences": "Preferences",
-    "advancedPreferences": "Advanced Preferences",
-    "syncPreferences": "Sync Preferences"
+    "advancedPreferences": "Advanced Preferences"
   },
   "break": {
     "postpone": "Postpone this break",
     "skip": "Skip this break",
     "title": "Time to take a break!",
-    "finish": "Finish this break"
+    "finish": "Finish this break",
+    "snooze": "Busy now, try again in 5 minutes"
   },
   "preferences": {
     "title": "Stretchly Preferences",
@@ -47,7 +46,9 @@
       "monitorIdleTime": "Monitor system idle time (breaks are paused if system is idle).",
       "monitorDnd": "Show breaks even in Do Not Disturb mode",
       "language": "Select language:",
-      "restoreDefaults": "Restore defaults"
+      "restoreDefaults": "Restore defaults",
+      "hideCountdown": "Hide the countdown during breaks",
+      "hideCountdownInfo": "Keeps the progress bar but hides the remaining-time text."
     },
     "schedule": {
       "miniBreaks": "Mini breaks:",
@@ -66,7 +67,9 @@
       "strictModeInfo": "Strict mode prevents you from skipping either Mini breaks or Long breaks and is designed to help discipline.",
       "enableStrictMini": "Enable Strict mode for Mini breaks",
       "enableStrictLong": "Enable Strict mode for Long breaks",
-      "cantDisableBoth": "It is not possible to disable both types of breaks"
+      "cantDisableBoth": "It is not possible to disable both types of breaks",
+      "enableSnooze": "Enable \"busy now\" button (wait 5 minutes)",
+      "snoozeInfo": "Shows a button during breaks to pause for 5 minutes and try again. Can be used repeatedly."
     },
     "theme": {
       "appearance": "Appearance:",
@@ -95,8 +98,6 @@
     "about": {
       "tagline": "The break time reminder app",
       "version": "Version ",
-      "latestVersion": "Latest version ",
-      "checkNewVersion": "Automatically check for app updates",
       "learnMore": "To learn more about Stretchly features, view a tutorial, download the latest version or contact us for support, ",
       "ourWebsite": "visit our website",
       "dot": ".",
@@ -122,8 +123,6 @@
     "notificationsInfo": "System notification shown before breaks to let you prepare for it.",
     "beforeLongBreak": "Long break:",
     "beforeMiniBreak": "Mini break:",
-    "newVersion": "New version:",
-    "newVersionNotification": "Notify when new version is available",
     "customIdeas": "Custom ideas:",
     "customIdeasInfo": "Allows you to use custom break ideas by editing configuration file. (For advanced users.)",
     "useIdeasFromSettings": "Use break ideas from configuration file",
@@ -187,9 +186,7 @@
     "hours_one": "{{count}} hour",
     "hours_other": "{{count}} hours"
   },
-  "process": {
-    "newVersionAvailable": "New version is available!"
-  },
+  "process": {},
   "welcome": {
     "title": "Welcome to Stretchly",
     "breakTimeReminderApp": "The break time reminder app",

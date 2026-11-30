@@ -4,7 +4,6 @@
     "miniBreakIn": "Мини-перерыв через $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Длинный перерыв через $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Продолжаем перерывы",
-    "downloadLatestVersion": "Загрузить последнюю версию",
     "toLongBreak": "длинный перерыв",
     "toMiniBreak": "мини-перерыв",
     "skipToTheNext": "Перейти к ближайшему",
@@ -19,8 +18,7 @@
     "continue": "Продолжить",
     "cancel": "Отменить",
     "preferences": "Настройки",
-    "advancedPreferences": "Расширенные настройки",
-    "syncPreferences": "Синхронизация настроек"
+    "advancedPreferences": "Расширенные настройки"
   },
   "break": {
     "postpone": "Отложить этот перерыв",
@@ -95,14 +93,12 @@
     "about": {
       "tagline": "напоминания о перерывах",
       "version": "Версия ",
-      "latestVersion": "Последняя версия ",
       "learnMore": "Чтобы узнать больше о функционале Stretchly, пройдите обучение, скачайте последнюю версию или свяжитесь с нами для получения поддержки, ",
       "ourWebsite": "посетив наш сайт",
       "dot": ".",
       "developedBy": "Разработано",
       "janH": "Jan Hovancik",
-      "designedBy": "Дизайн значка и UI от Colin Shanley",
-      "checkNewVersion": "Автоматически проверять обновления приложения"
+      "designedBy": "Дизайн значка и UI от Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Нравится Stretchly?",
@@ -122,8 +118,6 @@
     "notificationsInfo": "Системные уведомления, показывающиеся перед перерывами, чтобы дать время приготовиться.",
     "beforeLongBreak": "Перед длинным перерывом:",
     "beforeMiniBreak": "Перед мини-перерывом:",
-    "newVersion": "Новая версия:",
-    "newVersionNotification": "Уведомлять о наличии обновлений",
     "customIdeas": "Свои идеи для упражнений:",
     "customIdeasInfo": "Позволяет настроить свои собственные идеи для перерывов в конфигурационном файле (для продвинутых пользователей).",
     "useIdeasFromSettings": "Использовать идеи упражнений из конфигурационного файла",
@@ -193,9 +187,7 @@
     "inAbout": "примерно через {{count}}",
     "elapsed": "Прошло {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Доступна новая версия!"
-  },
+  "process": {},
   "welcome": {
     "title": "Добро пожаловать в Stretchly",
     "breakTimeReminderApp": "напоминания о перерывах",

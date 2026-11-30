@@ -6,7 +6,8 @@ import './platform.js'
 
 window.onload = async (event) => {
   const [idea, started, duration, strictMode, postpone,
-    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage] = await window.breaks.getBreakData()
+    postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage,
+    snoozeEnabled] = await window.breaks.getBreakData()
 
   applyBreakBackground(backgroundImage)
 
@@ -37,6 +38,8 @@ window.onload = async (event) => {
 
   document.querySelector('#postpone').onclick = runOnce(() => window.breaks.postponeBreak())
 
+  document.querySelector('#snooze').onclick = runOnce(() => window.breaks.snoozeBreak())
+
   document.querySelector('.mini-break-idea').innerHTML = window.breaks.sanitizeIdea(idea)
 
   document.querySelectorAll('.mini-break-idea a').forEach(a => {
@@ -59,6 +62,7 @@ window.onload = async (event) => {
   const progress = document.querySelector('#progress')
   const progressTime = document.querySelector('#progress-time')
   const postponeElement = document.querySelector('#postpone')
+  const snoozeElement = document.querySelector('#snooze')
   const closeElement = document.querySelector('#close')
   const manualFinishElement = document.querySelector('#finish')
   document.body.classList.add(miniBreakColor.substring(1).toLowerCase())
@@ -74,6 +78,7 @@ window.onload = async (event) => {
   const locale = await window.settings.get('language')
   const showCurrentTime = await window.settings.get('currentTimeInBreaks')
   const currentTimeFormat = await window.settings.get('currentTimeInBreaksFormat')
+  const hideCountdown = await window.settings.get('hideCountdown')
   const currentTimeElement = showCurrentTime ? document.querySelector('.breaks > :last-child') : null
 
   if (showCurrentTime) {
@@ -85,14 +90,14 @@ window.onload = async (event) => {
   let lastShownSecond = null
 
   setInterval(async () => {
-    if (showCurrentTime) {
-      currentTimeElement.textContent = window.utils.formatCurrentTime(currentTimeFormat)
-    }
     const now = Date.now()
     const passed = now - started
     const currentSecond = Math.floor(passed / 1000)
     const secondChanged = currentSecond !== lastShownSecond
     lastShownSecond = currentSecond
+    if (showCurrentTime && secondChanged) {
+      currentTimeElement.textContent = window.utils.formatCurrentTime(currentTimeFormat)
+    }
     if (!manualAwaiting) {
       if (passed < duration) {
         const passedPercent = passed / duration * 100
@@ -106,17 +111,22 @@ window.onload = async (event) => {
         } else {
           closeElement.classList.add('hidden')
         }
+        if (snoozeEnabled) {
+          snoozeElement.classList.remove('hidden')
+        } else {
+          snoozeElement.classList.add('hidden')
+        }
         progress.value = (100 - passedPercent) * progress.max / 100
-        if (secondChanged) {
+        if (secondChanged && !hideCountdown) {
           progressTime.innerHTML = await window.utils.formatTimeRemaining(duration - passed, locale)
         }
       }
     } else {
-      if (secondChanged) {
+      if (secondChanged && !hideCountdown) {
         progressTime.innerHTML = await window.utils.formatElapsedDuration(passed, locale)
       }
     }
-  }, 100)
+  }, 250)
 
   window.breaks.onEnterManualAwait(async (which) => {
     if (which !== 'miniBreak' || manualAwaiting) return
@@ -124,9 +134,12 @@ window.onload = async (event) => {
     progress.value = 0
     progressTime.classList.remove('hidden')
     postponeElement.classList.add('hidden')
+    snoozeElement.classList.add('hidden')
     closeElement.classList.add('hidden')
     manualFinishElement.classList.remove('hidden')
-    progressTime.innerHTML = await window.utils.formatElapsedDuration(Date.now() - started, locale)
+    if (!hideCountdown) {
+      progressTime.innerHTML = await window.utils.formatElapsedDuration(Date.now() - started, locale)
+    }
   })
 
   window.breaks.onPostponeRequest(() => {

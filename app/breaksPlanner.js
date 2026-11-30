@@ -179,6 +179,15 @@ class BreaksPlanner extends EventEmitter {
     this.emit('updateToolTip')
   }
 
+  snoozeCurrentBreak () {
+    if (this.scheduler) this.scheduler.cancel()
+    const scheduledBreakType = this.scheduledBreakType
+    const eventName = `start${scheduledBreakType.charAt(0).toUpperCase() + scheduledBreakType.slice(1)}`
+    this.scheduler = new Scheduler(() => this.emit(eventName), this.settings.get('snoozeTime'), eventName)
+    this.scheduler.plan()
+    this.emit('updateToolTip')
+  }
+
   skipToMiniBreak (delay = 100) {
     this.scheduler.cancel()
     const shouldLongBreak = this.settings.get('longBreak')

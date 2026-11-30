@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <title data-i18next="preferences.title"></title>
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; connect-src https://api.github.com">
+    content="default-src 'self'; script-src 'self'; connect-src 'none'">
   <meta http-equiv="X-Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; connect-src https://api.github.com">
+    content="default-src 'self'; script-src 'self'; connect-src 'none'">
   <link rel="stylesheet" type="text/css" href="css/normalize.css">
   <link rel="stylesheet" type="text/css" href="css/commons.css">
   <link rel="stylesheet" type="text/css" href="css/color-scheme.css">
@@ -77,6 +77,11 @@
     <div>
       <input type="checkbox" class="negative" value="monitorDnd" id="monitorDnd">
       <label data-i18next="preferences.settings.monitorDnd" for="monitorDnd"></label>
+    </div>
+    <div>
+      <input type="checkbox" value="hideCountdown" id="hideCountdown">
+      <label data-i18next="preferences.settings.hideCountdown" for="hideCountdown"></label>
+      <p data-i18next="preferences.settings.hideCountdownInfo"></p>
     </div>
     <div>
       <hr />
@@ -277,6 +282,14 @@
       <input type="checkbox" value="longBreakStrictMode" id="enableStrictLong">
       <label data-i18next="preferences.schedule.enableStrictLong" for="enableStrictLong"></label>
     </div>
+    <div>
+      <hr />
+    </div>
+    <div>
+      <input type="checkbox" value="snoozeEnabled" id="enableSnooze">
+      <label data-i18next="preferences.schedule.enableSnooze" for="enableSnooze"></label>
+      <p data-i18next="preferences.schedule.snoozeInfo"></p>
+    </div>
   </div>
   <div class="theme hidden">
     <div>
@@ -380,12 +393,7 @@
       <span data-i18next="preferences.about.version"></span>
       <span class="version"></span>
     </div>
-    <div>
-      <input type="checkbox" value="checkNewVersion" id="checkNewVersion">
-      <label data-i18next="preferences.about.checkNewVersion" for="checkNewVersion"></label>
-      <br />(<span data-i18next="preferences.about.latestVersion"></span>
-      <span class="latest-version"></span>)
-    </div>
+    <div class="hidden" aria-hidden="true"></div>
     <div>
       <img src="images/preferences/home.svg" data-has-dark-version alt="Home">
       <div>

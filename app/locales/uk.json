@@ -4,7 +4,6 @@
     "miniBreakIn": "Маленька перерва за $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Довга перерва за $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Роботу відновлено",
-    "downloadLatestVersion": "Завантажити останню версію",
     "skipToTheNext": "Перейти до наступної перерви",
     "resume": "Відновити перерви",
     "pause": "Призупинити перерви",
@@ -14,7 +13,6 @@
     "quitStretchly": "Вихід з Stretchly",
     "preferences": "Параметри",
     "restoreDefaults": "Скинути налаштування",
-    "syncPreferences": "Синхронізація налаштувань",
     "advancedPreferences": "Розширені налаштування",
     "cancel": "Скасувати",
     "continue": "Продовжити",
@@ -61,9 +59,7 @@
       "dot": ".",
       "ourWebsite": "відвідайте наш веб-сайт",
       "learnMore": "Щоб дізнатися більше про функції Stretchly, переглянути документацію, завантажити свіжу версію або звернутися за підтримкою, ",
-      "latestVersion": "Найновіша версія ",
-      "version": "Версія ",
-      "checkNewVersion": "Автоматично перевіряти оновлення"
+      "version": "Версія "
     },
     "schedule": {
       "showNotificationBeforeLongBreak": "Показувати сповіщення перед початком довгої перерви",
@@ -111,9 +107,7 @@
     },
     "title": "Налаштування Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Доступна нова версія!"
-  },
+  "process": {},
   "welcome": {
     "breakTimeReminderApp": "Нагадування про перервах",
     "getStarted": "Почати",
@@ -165,8 +159,6 @@
     "customIdeas": "Власні ідеї для вправ:",
     "beforeMiniBreak": "Коротка перерва:",
     "beforeLongBreak": "Довга перерва:",
-    "newVersion": "Нова версія:",
-    "newVersionNotification": "Сповіщати про доступність нової версії",
     "notificationsInfo": "Системне сповіщення з'являється завчасно, щоб ви могли підготуватися.",
     "notifications": "Сповіщення про перерви:",
     "title": "Розширені налаштування",

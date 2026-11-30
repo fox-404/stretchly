@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini Pausa em $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pausa Longa em $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Retomando pausas",
-    "downloadLatestVersion": "Baixar a última versão",
     "toLongBreak": "Pausa Longa",
     "toMiniBreak": "Mini Pausa",
     "skipToTheNext": "Pule para a próxima",
@@ -19,8 +18,7 @@
     "continue": "Continuar",
     "cancel": "Cancelar",
     "preferences": "Preferências",
-    "advancedPreferences": "Preferências avançadas",
-    "syncPreferences": "Preferências de Sincronização"
+    "advancedPreferences": "Preferências avançadas"
   },
   "break": {
     "postpone": "Adiar esta pausa",
@@ -88,14 +86,12 @@
     "about": {
       "tagline": "Aplicativo para lembrá-lo de fazer pausas",
       "version": "Versão ",
-      "latestVersion": "Última versão ",
       "learnMore": "Para saber mais sobre os recursos do Stretchly, veja um tutorial, baixe a versão mais recente ou entre em contato conosco para obter suporte, ",
       "ourWebsite": "visite nosso website",
       "dot": ".",
       "developedBy": "Desenvolvido por",
       "janH": "Jan Hovancik",
-      "designedBy": "Ícone e Interface desenvolvidos por Colin Shanley",
-      "checkNewVersion": "Verificar automaticamente se há atualizações para o aplicativo"
+      "designedBy": "Ícone e Interface desenvolvidos por Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Ama o seu Stretchly?",
@@ -115,8 +111,6 @@
     "notificationsInfo": "Notificação do sistema mostrada antes das pausas para permitir que você se prepare.",
     "beforeLongBreak": "Pausa Longa:",
     "beforeMiniBreak": "Mini Pausa:",
-    "newVersion": "Nova versão:",
-    "newVersionNotification": "Notificar quando uma nova versão estiver disponível",
     "customIdeas": "Ideias personalizadas:",
     "customIdeasInfo": "Permite que você use ideias de pausa personalizadas editando o arquivo de configuração. (Para usuários avançados.)",
     "useIdeasFromSettings": "Use ideias de pausas do arquivo de configuração",
@@ -185,9 +179,7 @@
     "remaining": "{{count}} restantes",
     "inAbout": "em aproximadamente {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Nova versão disponível!"
-  },
+  "process": {},
   "welcome": {
     "title": "Bem-vindo ao Stretchly",
     "breakTimeReminderApp": "O aplicativo para lembrá-lo de fazer pausas",

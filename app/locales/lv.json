@@ -43,8 +43,6 @@
     "useIdeasFromSettings": "Izmantot idejas no konfigurācijas faila",
     "customIdeasInfo": "Ļauj Jums pielāgot pārtraukumu idejas, labojot konfigurācijas failu. (Pieredzējušiem lietotājiem.)",
     "customIdeas": "Maināmās idejas:",
-    "newVersionNotification": "Ziņot, kad pieejama jauna aplikācijas versija",
-    "newVersion": "Atjauninājumi:",
     "showBreaksAsRegularWindowsInfo": "Kad ieslēgts, Pārtraukumu logiem varēs pa virsu atvērt citas programmas, tie parādīsies rīkjoslā un būs iezīmējami, pārvietojami.",
     "showBreaksAsRegularWindowsTitle": "Darboties kā parastam logam:",
     "showBreaksAsRegularWindows": "Rādīt pārtraukumus kā parastus logus",
@@ -57,7 +55,6 @@
     "showCurrentTimeInBreaks": "Rādīt pašreizējo vietējo laiku pātraukuma logā"
   },
   "main": {
-    "syncPreferences": "Iestatījumu Sinhronizācija",
     "resetBreaks": "Sākt Pārtraukumus no jauna",
     "indefinitely": "Bezgalīgi",
     "advancedPreferences": "Papildu iestatījumi",
@@ -73,7 +70,6 @@
     "toLongBreak": "Garo pārtraukums",
     "toMiniBreak": "Īso pātraukumu",
     "skipToTheNext": "Uzsākt nākamo",
-    "downloadLatestVersion": "Lejupielādēt jaunāko versiju",
     "resumingBreaks": "Pārtraukumi tiek atsākti",
     "longBreakIn": "Garais pārtraukums pēc $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Mazais pārtraukums pēc $t(utils.seconds, {'count': {{seconds}} })",
@@ -120,9 +116,7 @@
     "breakTimeReminderApp": "Pārtraukumu atgādinātājs",
     "title": "Laipni lūgts Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Pieejama jauna versija!"
-  },
+  "process": {},
   "preferences": {
     "theme": {
       "windChime": "Vēja zvani",
@@ -162,10 +156,8 @@
       "dot": ".",
       "ourWebsite": "apmeklē mūsu mājaslapu",
       "learnMore": "Lai uzzinātu vairāk par Stretchly, skatītos pamācības, lejupielādētu jaunāko versiju vai sazinātos ar mums, ",
-      "latestVersion": "Jaunākā versija ",
       "version": "Versija ",
-      "tagline": "Pārtraukumu atgādinātājs",
-      "checkNewVersion": "Automātiski pārbaudīt lietotnes atjauninājumus"
+      "tagline": "Pārtraukumu atgādinātājs"
     },
     "schedule": {
       "cantDisableBoth": "Izslēgt abus pārtraukumu veidus nav iespējams",

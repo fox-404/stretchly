@@ -76,10 +76,8 @@
       "dot": ".",
       "ourWebsite": "مشاهده وبسایت ما",
       "learnMore": "برای آشنایی بیشتر با امکانات استرچلی، یکی از راهنماها را مشاهده کنید، آخرین نسخه را بارگزاری کنید و یا برای پشتیبانی با ما تماس بگیرید . ",
-      "latestVersion": "آخرین نسخه. ",
       "version": "‏نسخه. ",
-      "tagline": "برنامه یادآور استراحت",
-      "checkNewVersion": "بررسی خودکار به‌روزرسانی برنامه"
+      "tagline": "برنامه یادآور استراحت"
     }
   },
   "break": {
@@ -89,7 +87,6 @@
     "finish": "خاتمه استراحت"
   },
   "main": {
-    "syncPreferences": "همگام‌سازی تنظیمات",
     "advancedPreferences": "تنظیمات پیشرفته",
     "preferences": "تنظیمات",
     "cancel": "لغو",
@@ -105,7 +102,6 @@
     "skipToTheNext": "پرش به استراحت بعدی",
     "toMiniBreak": "استراحت کوتاه",
     "toLongBreak": "استراحت طولانی",
-    "downloadLatestVersion": "بارگیری آخرین نسخه",
     "resumingBreaks": "در حال ادامهٔ استراحت‌ها",
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) تا استراحت طولانی",
     "miniBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) تا استراحت کوتاه",
@@ -146,9 +142,7 @@
     "breakTimeReminderApp": "برنامه یادآور استراحت",
     "title": "به استرچلی خوش آمدید"
   },
-  "process": {
-    "newVersionAvailable": "نسخه جدیدی موجود است!"
-  },
+  "process": {},
   "advancedPreferences": {
     "0": "مانیتور اول",
     "1": "مانیتور دوم",
@@ -188,8 +182,6 @@
     "useIdeasFromSettings": "استفاده از پیش‌نهادهای شخصی در زمان استراحت از طریق فایل پیکربندی",
     "customIdeasInfo": "امکان استفاده از ایده‌های شخصی را در زمان استراحت‌ها با ویرایش فایل پیکربندی مهیا می‌کند. (برای کاربران پیش‌رفته)",
     "customIdeas": "ایده‌های شخصی:",
-    "newVersionNotification": "اگر نسخه جدیدی موجود است خبر بده",
-    "newVersion": "نسخه جدید:",
     "beforeMiniBreak": "استراحت‌های کوتاه:",
     "beforeLongBreak": "استراحت‌های طولانی:",
     "notificationsInfo": "نمایش اخطار سیستمی پیش از شروع استراحت برای آماده‌کردن شما.",

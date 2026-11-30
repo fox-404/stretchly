@@ -4,7 +4,6 @@
     "miniBreakIn": "Petite pause dans $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Grande pause dans $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Reprise des pauses",
-    "downloadLatestVersion": "Télécharger la dernière version",
     "toLongBreak": "Grande pause",
     "toMiniBreak": "Petite pause",
     "skipToTheNext": "Passer à la prochaine",
@@ -19,8 +18,7 @@
     "continue": "Continuer",
     "cancel": "Annuler",
     "preferences": "Préférences",
-    "advancedPreferences": "Préférences avancées",
-    "syncPreferences": "Synchroniser les préférences"
+    "advancedPreferences": "Préférences avancées"
   },
   "break": {
     "postpone": "Reporter cette pause",
@@ -90,14 +88,12 @@
     "about": {
       "tagline": "Application de rappel de pauses",
       "version": "Version ",
-      "latestVersion": "Dernière version ",
       "learnMore": "Pour en apprendre plus sur les fonctionnalités de Stretchly, regarder un tutoriel, télécharger la dernière version ou pour toute demande d'assistance, ",
       "ourWebsite": "visitez notre site Web",
       "dot": ".",
       "developedBy": "Développé par",
       "janH": "Jan Hovancik",
-      "designedBy": "Icône et IU conçues par Colin Shanley",
-      "checkNewVersion": "Vérifier automatiquement la présence de mise à jour"
+      "designedBy": "Icône et IU conçues par Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Vous aimez Stretchly ?",
@@ -117,8 +113,6 @@
     "notificationsInfo": "Notifications système affichées avant une pause pour vous permettre de vous y préparer.",
     "beforeLongBreak": "Grandes pauses :",
     "beforeMiniBreak": "Petites pauses :",
-    "newVersion": "Nouvelle version :",
-    "newVersionNotification": "Me notifier quand une nouvelle version est disponible",
     "customIdeas": "Conseils personnalisés :",
     "customIdeasInfo": "Vous permet d'insérer vos propres conseils de pause en éditant un fichier de configuration. (Pour utilisateurs avancés.)",
     "useIdeasFromSettings": "Utiliser les conseils personnalisés depuis le fichier",
@@ -187,9 +181,7 @@
     "remaining": "{{count}} restantes",
     "inAbout": "dans environ {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Une nouvelle version est disponible !"
-  },
+  "process": {},
   "welcome": {
     "title": "Bienvenue sur Stretchly",
     "breakTimeReminderApp": "Application de rappel de pauses",

@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini-Pausa fra $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pausa fra $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Riattiva pause",
-    "downloadLatestVersion": "Scarica l'ultima versione",
     "toLongBreak": "Pausa",
     "toMiniBreak": "Mini-Pausa",
     "skipToTheNext": "Salta alla prossima",
@@ -19,8 +18,7 @@
     "continue": "Continua",
     "cancel": "Annulla",
     "preferences": "Impostazioni",
-    "advancedPreferences": "Preferenze avanzate",
-    "syncPreferences": "Sincronizza Impostazioni"
+    "advancedPreferences": "Preferenze avanzate"
   },
   "break": {
     "postpone": "Rimanda questa pausa",
@@ -89,14 +87,12 @@
     "about": {
       "tagline": "L'app che ti ricorda quando prenderti una pausa",
       "version": "Versione corrente ",
-      "latestVersion": "Ultima versione ",
       "learnMore": "Per saperne di più sulle caratteristiche di Stretchly, visualizza un tutorial, scarica l'ultima versione o contattaci per il supporto, ",
       "ourWebsite": "visita il nostro sito",
       "dot": ".",
       "developedBy": "Sviluppata da",
       "janH": "Jan Hovancik",
-      "designedBy": "Icona e UI-design di Colin Shanley",
-      "checkNewVersion": "Controlla automaticamente gli aggiornamenti della app"
+      "designedBy": "Icona e UI-design di Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Ti piace Stretchly?",
@@ -116,8 +112,6 @@
     "notificationsInfo": "Notifica di sistema mostrata prima delle pause per consentirti di prepararti.",
     "beforeLongBreak": "Grande pausa:",
     "beforeMiniBreak": "Mini-pausa:",
-    "newVersion": "Nuova versione:",
-    "newVersionNotification": "Avvisa quando è disponibile una nuova versione",
     "customIdeas": "Idee personalizzate:",
     "customIdeasInfo": "Consente di utilizzare idee di interruzioni personalizzate modificando il file di configurazione. (Per utenti avanzati.)",
     "useIdeasFromSettings": "Usa idee di pausa dal file di configurazione",
@@ -186,9 +180,7 @@
     "remaining": "{{count}} rimanenti",
     "inAbout": "fra circa {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "È disponibile una nuova versione!"
-  },
+  "process": {},
   "welcome": {
     "title": "Benvenuto/a in Stretchly",
     "breakTimeReminderApp": "L'app che ti ricorda quando prenderti una pausa",

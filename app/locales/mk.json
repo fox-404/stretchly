@@ -1,7 +1,6 @@
 {
   "main": {
     "toolTipHeader": "Stretchly - Потсетник за паузи",
-    "syncPreferences": "Синхронизирај подесувања",
     "advancedPreferences": "Напредни поставки",
     "preferences": "Подесувања",
     "cancel": "Откажи",
@@ -17,7 +16,6 @@
     "skipToTheNext": "Прескокни до следната",
     "toMiniBreak": "Кратка пауза",
     "toLongBreak": "Долга пауза",
-    "downloadLatestVersion": "Превземање на најновата верзија",
     "resumingBreaks": "Продолжување на паузите",
     "longBreakIn": "Долга пауза за $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Мала пауза за $t(utils.seconds, {'count': {{seconds}} })"

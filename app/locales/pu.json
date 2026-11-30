@@ -4,7 +4,6 @@
     "miniBreakIn": "ਛੋਟਾ ਵਿਰਾਮ $t(utils.seconds, {'count': {{seconds}} }) ਵਿਚ",
     "longBreakIn": "ਲੰਮਾ ਵਿਰਾਮ $t(utils.seconds, {'count': {{seconds}} }) ਵਿਚ",
     "resumingBreaks": "ਵਿਰਾਮ ਮੁੜ ਸ਼ੁਰੂ ਹੋਇਆ",
-    "downloadLatestVersion": "ਨਵੀਨਤਮ ਵਰਜਨ ਡਾਨਲੋਡ ਕਰੋ",
     "toLongBreak": "ਲੰਮਾ ਵਿਰਾਮ",
     "toMiniBreak": "ਛੋਟਾ ਵਿਰਾਮ",
     "skipToTheNext": "ਅਗਲੇ ਤੇ ਜਾਓ",
@@ -19,8 +18,7 @@
     "continue": "ਜਾਰੀ ਰੱਖੋ",
     "cancel": "ਰੱਦ ਕਰੋ",
     "preferences": "ਪਸੰਦ",
-    "advancedPreferences": "ਉੱਨਤ ਤਰਜੀਹਾਂ",
-    "syncPreferences": "ਸਿੰਕ ਪਸੰਦ"
+    "advancedPreferences": "ਉੱਨਤ ਤਰਜੀਹਾਂ"
   },
   "break": {
     "postpone": "ਇਸ ਬਰੇਕ ਨੂੰ ਮੁਲਤਵੀ ਕਰੋ",
@@ -88,7 +86,6 @@
     "about": {
       "tagline": "ਬਰੇਕ ਟਾਈਮ ਰੀਮਾਈਂਡਰ ਐਪਲੀਕੇਸ਼ਨ",
       "version": "ਵਰਜਨ ",
-      "latestVersion": "ਤਾਜ਼ਾ ਵਰਜਨ ",
       "learnMore": "ਸਟ੍ਰੈਚਲੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਬਾਰੇ ਵਧੇਰੇ ਜਾਣਨ ਲਈ, ਯੂਟਿਊਬ ਪਾਠ ਵੇਖੋ, ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਡਾਉਨਲੋਡ ਕਰੋ ਜਾਂ ਸਹਾਇਤਾ ਲਈ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ, ",
       "ourWebsite": "ਸਾਡੀ ਵੈਬਸਾਈਟ 'ਤੇ ਜਾਓ",
       "dot": ".",
@@ -109,8 +106,6 @@
     "notificationsInfo": "ਸਿਸਟਮ ਨੋਟੀਫਿਕੇਸ਼ਨ ਬਰੇਕ ਤੋਂ ਪਹਿਲਾਂ ਦਿਖਾਇਆ ਗਿਆ ਹੈ ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਇਸ ਦੀ ਤਿਆਰੀ ਕਰਨ ਲਈ.",
     "beforeLongBreak": "ਲੰਮੇ ਬਰੇਕ:",
     "beforeMiniBreak": "ਛੋਟੇ ਬਰੇਕ:",
-    "newVersion": "ਨਵਾਂ ਸੰਸਕਰਣ:",
-    "newVersionNotification": "ਜਦੋਂ ਨਵਾਂ ਵਰਜਨ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਸੂਚਿਤ ਕਰੋ",
     "customIdeas": "ਕਸਟਮ ਵਿਚਾਰ:",
     "customIdeasInfo": "ਤੁਹਾਨੂੰ ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਦੁਆਰਾ ਕਸਟਮ ਬਰੇਕ ਵਿਚਾਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ. (ਤਕਨੀਕੀ ਉਪਭੋਗਤਾਵਾਂ ਲਈ.)",
     "useIdeasFromSettings": "ਕੌਂਫਿਗਰੇਸ਼ਨ ਫਾਈਲ ਤੋਂ ਬਰੇਕ ਆਈਡੀਆ ਦੀ ਵਰਤੋਂ",
@@ -161,9 +156,7 @@
     "remaining": "{{count}} ਬਾਕੀ",
     "inAbout": "ਲਗਭਗ {{count}} ਵਿਚ"
   },
-  "process": {
-    "newVersionAvailable": "ਨਵਾਂ ਵਰਜਨ ਉਪਲਬਧ ਹੈ!"
-  },
+  "process": {},
   "welcome": {
     "title": "ਸਟ੍ਰੈਚਲੀ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ",
     "breakTimeReminderApp": "ਬਰੇਕ ਟਾਈਮ ਰੀਮਾਈਂਡਰ ਐਪਲੀਕੇਸ਼ਨ",

@@ -1,6 +1,5 @@
 {
   "main": {
-    "syncPreferences": "Sinhroniziraj nastavitve",
     "preferences": "Nastavitve",
     "cancel": "Prekliči",
     "continue": "Nadaljuj",
@@ -13,7 +12,6 @@
     "skipToTheNext": "Preskoči na naslednji",
     "toMiniBreak": "Mini premor",
     "toLongBreak": "Dolg premor",
-    "downloadLatestVersion": "Prenesi najnovejšo verzijo",
     "longBreakIn": "Dolg premor čez $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Mini premor čez $t(utils.seconds, {'count': {{seconds}} })",
     "toolTipHeader": "Stretchly - Opomnik za odmor",
@@ -42,9 +40,7 @@
     "breakTimeReminderApp": "Aplikacija za opomnike o premorih",
     "title": "Dobrodošli v Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Nova različica na voljo!"
-  },
+  "process": {},
   "utils": {
     "inAbout": "čez približno {{count}}",
     "remaining": "{{count}} preostane",
@@ -121,8 +117,6 @@
     "useIdeasFromSettings": "Uporabi ideje o premorih iz konfiguracijske datoteke",
     "customIdeasInfo": "Omogoča vam uporabo lastnih idej za premore tako, da uredite datoteko z nastavitvami. (Za napredne uporabnike.)",
     "customIdeas": "Lastne ideje:",
-    "newVersionNotification": "Obvesti me, ko je nova različica na voljo",
-    "newVersion": "Nova različica:",
     "beforeMiniBreak": "Mini premor:",
     "beforeLongBreak": "Dolgi premor:",
     "notificationsInfo": "Prikaz sistemskega obvestila pred premori, da se lahko pripravite nanje.",
@@ -147,8 +141,6 @@
       "dot": ".",
       "ourWebsite": "obiščite našo spletno stran",
       "learnMore": "Če želite izvedeti več o funkcijah Stretchly, si ogledati vodič, prenesti najnovejšo različico ali nas kontaktirati, ",
-      "checkNewVersion": "Samodejno preverjanje za posodobitve",
-      "latestVersion": "Najnovejša različica ",
       "version": "Različica ",
       "tagline": "Aplikacija za opomnike o premorih"
     },

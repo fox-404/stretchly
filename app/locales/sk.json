@@ -4,7 +4,6 @@
     "miniBreakIn": "Krátka prestávka za $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Dlhá prestávka za $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Obnovenie prestávok",
-    "downloadLatestVersion": "Stiahnuť najnovšiu verziu",
     "toLongBreak": "Dlhú prestávku",
     "toMiniBreak": "Krátku prestávku",
     "skipToTheNext": "Preskočiť na ďalšiu",
@@ -19,7 +18,6 @@
     "cancel": "Zrušiť",
     "preferences": "Nastavenia",
     "advancedPreferences": "Pokročilé nastavenia",
-    "syncPreferences": "Synchronizácia Nastavení",
     "warning": "Týmto sa obnovia pôvodné nastavenia aplikácie a všetky vaše nastavenia sa stratia."
   },
   "break": {
@@ -95,14 +93,12 @@
     "about": {
       "tagline": "Pamätá si prestávky za vás",
       "version": "Verzia ",
-      "latestVersion": "Najnovšia verzia ",
       "learnMore": "Ak sa chcete dozvedieť viac o funkciách Stretchly, pozrieť si návod, stiahnuť najnovšiu verziu alebo nás kontaktovať so žiadosťou o podporu, ",
       "ourWebsite": "navštívte našu webstránku",
       "dot": ".",
       "developedBy": "Vyvinul",
       "janH": "Ján Hovančík",
-      "designedBy": "Ikonu a dizajn navrhol Colin Shanley",
-      "checkNewVersion": "Automaticky kontrolovať aktualizácie aplikácie"
+      "designedBy": "Ikonu a dizajn navrhol Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Chcete podporiť Stretchly?",
@@ -122,8 +118,6 @@
     "notificationsInfo": "Systémové upozornenie zobrazené krátko pred prestávkou, aby ste sa na ňu mohli pripraviť.",
     "beforeLongBreak": "Dlhá prestávka:",
     "beforeMiniBreak": "Krátka prestávka:",
-    "newVersion": "Nová verzia:",
-    "newVersionNotification": "Upozorniť na novú verziu",
     "customIdeas": "Vlastné nápady na prestávky:",
     "customIdeasInfo": "Vlastné nápady na prestávky môžete nastaviť úpravou konfiguračného súbora. (Pre pokročilých používateľov.)",
     "useIdeasFromSettings": "Použiť nápady na prestávky z konfiguračného súbora",
@@ -198,9 +192,7 @@
     "hours_other": "{{count}} hodín",
     "elapsed": "{{count}} od začiatku"
   },
-  "process": {
-    "newVersionAvailable": "Je dostupná nová verzia!"
-  },
+  "process": {},
   "welcome": {
     "title": "Vitajte v Stretchly",
     "breakTimeReminderApp": "Pamätá si prestávky za vás",

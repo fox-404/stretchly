@@ -4,7 +4,6 @@
     "miniBreakIn": "Rövid szünet $t(utils.seconds, {'count': {{seconds}} }) múlva",
     "longBreakIn": "Hosszú szünet $t(utils.seconds, {'count': {{seconds}} }) múlva",
     "resumingBreaks": "Szünetek folytatása",
-    "downloadLatestVersion": "Legfrissebb verzió letöltése",
     "toLongBreak": "Hosszú szünet",
     "toMiniBreak": "Rövid szünet",
     "skipToTheNext": "Ugrás a következőre",
@@ -19,8 +18,7 @@
     "continue": "Folytatás",
     "cancel": "Mégsem",
     "preferences": "Beállítások",
-    "advancedPreferences": "Speciális beállítások",
-    "syncPreferences": "Beállítások szinkronizálása"
+    "advancedPreferences": "Speciális beállítások"
   },
   "break": {
     "postpone": "Szünet elhalasztása",
@@ -95,14 +93,12 @@
     "about": {
       "tagline": "A szünet emlékeztető alkalmazás",
       "version": "Verzió: ",
-      "latestVersion": "Legfrissebb verzió: ",
       "learnMore": "Ahhoz, hogy többet tudj meg a Stretchly funkciókról, útmutatókat nézz meg, letöltsd a legfrissebb verziót vagy, hogy írj az ügyfélszolgálatunknak, ",
       "ourWebsite": "látogasd meg a weboldalunkat",
       "dot": ".",
       "developedBy": "Fejlesztette",
       "janH": "Jan Hovancik",
-      "designedBy": "Ikont és kinézetet tervezte Colin Shanley",
-      "checkNewVersion": "Frissítés automatikus engedélyezése"
+      "designedBy": "Ikont és kinézetet tervezte Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Szereted a Stretchlyt?",
@@ -112,13 +108,16 @@
     }
   },
   "advancedPreferences": {
+    "0": "Első monitor",
+    "1": "Második monitor",
+    "2": "Harmadik monitor",
+    "3": "Negyedik monitor",
+    "4": "Ötödik monitor",
     "title": "Speciális beállítások",
     "notifications": "Szünet értesítések:",
     "notificationsInfo": "A lent megadott időpontban értesítés fog érkezni, hogy felkészülhess a szünetekre.",
     "beforeLongBreak": "Hosszú szünet előtt:",
     "beforeMiniBreak": "Rövid szünet előtt:",
-    "newVersion": "Új verzió:",
-    "newVersionNotification": "Értesítsen, ha új verzió érhető el",
     "customIdeas": "Egyéni szünet alatti ötletek:",
     "customIdeasInfo": "Egyéni szünet alatti ötleteket adhatsz meg a konfigurációs fájl szerkesztésével. (Haladó felhasználóknak.)",
     "useIdeasFromSettings": "Mozgás tippek használata a konfigurációs fájlból",
@@ -147,11 +146,6 @@
     "system": "Rendszer",
     "breakWindowWidth": "Szélesség:",
     "breakWindowHeight": "Magasság:",
-    "4": "Ötödik monitor",
-    "0": "Első monitor",
-    "1": "Második monitor",
-    "2": "Harmadik monitor",
-    "3": "Negyedik monitor",
     "showBreaksAsRegularWindowsTitle": "Ablak üzemmód:",
     "showTrayIcon": "Tálca ikon megjelenítése",
     "toShowTrayIcon": "Mutassa a Stretchly ikont a tálcán",
@@ -187,9 +181,7 @@
     "inAbout": "kb {{count}} múlva",
     "elapsed": "{{count}} eltelt"
   },
-  "process": {
-    "newVersionAvailable": "Új verzió érhető el!"
-  },
+  "process": {},
   "welcome": {
     "title": "Üdvözöl a Stretchly",
     "breakTimeReminderApp": "A szünet emlékeztető alkalmazás",

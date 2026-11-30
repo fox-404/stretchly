@@ -4,7 +4,6 @@
     "miniBreakIn": "Minitauko $t(utils.seconds, {'count': {{seconds}} }) kuluttua",
     "longBreakIn": "Pitkä tauko $t(utils.seconds, {'count': {{seconds}} }) kuluttua",
     "resumingBreaks": "Jatketaan taukoja",
-    "downloadLatestVersion": "Lataa uusin versio",
     "toLongBreak": "Pitkä tauko",
     "toMiniBreak": "Minitauko",
     "skipToTheNext": "Siirry seuraavaan",
@@ -19,8 +18,7 @@
     "continue": "Jatka",
     "cancel": "Peruuta",
     "preferences": "Asetukset",
-    "advancedPreferences": "Lisäasetukset",
-    "syncPreferences": "Synkronoi asetukset"
+    "advancedPreferences": "Lisäasetukset"
   },
   "break": {
     "postpone": "Lykkää tätä taukoa",
@@ -88,14 +86,12 @@
     "about": {
       "tagline": "Taukomuistutusaplikaatio",
       "version": "Versio ",
-      "latestVersion": "Viimeisin versio ",
       "learnMore": "Saadaksesi lisätietoa Stretchlyn ominaisuuksista, katso tutoriaali, lataa uusin versio tai ota yhteyttä tukeen, ",
       "ourWebsite": "vieraile nettisivuillamme",
       "dot": ".",
       "developedBy": "Kehittänyt",
       "janH": "Jan Hovancik",
-      "designedBy": "Kuvakkeen ja käyttöliittymän suunnittelija Colin Shanley",
-      "checkNewVersion": "Tarkista päivitykset automaattisesti"
+      "designedBy": "Kuvakkeen ja käyttöliittymän suunnittelija Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Rakasta Stretchlyä?",
@@ -105,13 +101,16 @@
     }
   },
   "advancedPreferences": {
+    "0": "Ensimmäinen näyttö",
+    "1": "Toinen näyttö",
+    "2": "Kolmas näyttö",
+    "3": "Neljäs näyttö",
+    "4": "Viides näyttö",
     "title": "Lisäasetukset",
     "notifications": "Taukoilmoitukset:",
     "notificationsInfo": "Järjestelmäimoitus, joka näytetään ennen taukoa, jotta voit valmistautua siihen.",
     "beforeLongBreak": "Pitkä tauko:",
     "beforeMiniBreak": "Minitauko:",
-    "newVersion": "Uusi versio:",
-    "newVersionNotification": "Ilmoita, kun uusi versio on saatavilla",
     "customIdeas": "Omat vinkit:",
     "customIdeasInfo": "Mahdollistaa omien taukoideoden käytön konfiguraatiotiedostoa muokkaamalla. (Edistyneille käyttäjille.)",
     "useIdeasFromSettings": "Käytä taukoideoita konfiguraatiotiedostosta",
@@ -145,11 +144,6 @@
     "light": "Vaalea",
     "dark": "Tumma",
     "system": "Järjestelmä",
-    "0": "Ensimmäinen näyttö",
-    "1": "Toinen näyttö",
-    "2": "Kolmas näyttö",
-    "3": "Neljäs näyttö",
-    "4": "Viides näyttö",
     "showBreaksAsRegularWindows": "Näytä tauko ikkunat perus ikkunoina",
     "cursor": "Seuraa hiirtä",
     "showTrayIcon": "Näytä ilmoituspalkissa",
@@ -172,9 +166,7 @@
     "remaining": "{{count}} jäljellä",
     "inAbout": "noin {{count}} kuluttua"
   },
-  "process": {
-    "newVersionAvailable": "Uusi verio on saatavilla!"
-  },
+  "process": {},
   "welcome": {
     "title": "Tervetuloa Stretchlyyn",
     "breakTimeReminderApp": "Taukomuistutusaplikaatio",

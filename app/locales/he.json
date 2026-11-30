@@ -47,9 +47,7 @@
       "version": "גרסה ",
       "ourWebsite": "אפשר לבקר באתר שלנו",
       "learnMore": "כדי ללמוד עוד על התכונות של Stretchly, לצפות בהדרכה, להוריד את הגרסה העדכנית או ליצור איתנו קשר לקבלת תמיכה, ",
-      "latestVersion": "גרסה אחרונה ",
-      "janH": "יאן הוֹבַנְציק",
-      "checkNewVersion": "לבדוק אוטומטית אם יש עדכונים ליישום"
+      "janH": "יאן הוֹבַנְציק"
     },
     "heart": {
       "loveStretchly": "אהבת את Stretchly?",
@@ -89,7 +87,6 @@
     "finish": "סיום ההפסקה הזאת"
   },
   "main": {
-    "syncPreferences": "העדפות סנכרון",
     "advancedPreferences": "העדפות מתקדמות",
     "preferences": "העדפות",
     "cancel": "ביטול",
@@ -105,7 +102,6 @@
     "skipToTheNext": "דילוג להפסקה הבאה",
     "toMiniBreak": "הפסקה קצרה",
     "toLongBreak": "הפסקה ארוכה",
-    "downloadLatestVersion": "הורדת הגרסה העדכנית",
     "longBreakIn": "הפסקה ארוכה בעוד $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "הפסקה קצרה בעוד $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "חידוש ההפסקות",
@@ -153,8 +149,6 @@
     "useIdeasFromSettings": "שימוש ברעיונות להפסקות מקובץ התצורה",
     "customIdeasInfo": "מאפשר לך להשתמש ברעיונות להפסקה מותאמים אישית על ידי עריכת קובץ תצורה. (למשתמשים מתקדמים.)",
     "customIdeas": "רעיונות מותאמים אישית:",
-    "newVersionNotification": "להודיע כאשר יוצאת גרסה חדשה",
-    "newVersion": "גרסה חדשה:",
     "beforeMiniBreak": "הפסקה קצרה:",
     "beforeLongBreak": "הפסקה ארוכה:",
     "notificationsInfo": "הודעת מערכת מוצגת לפני הפסקות כדי להתכונן אליה.",
@@ -189,9 +183,7 @@
     "breakTimeReminderApp": "היישום שמזכיר לך לקחת הפסקה",
     "title": "ברוך בואך אל Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "גרסה חדשה זמינה!"
-  },
+  "process": {},
   "utils": {
     "inAbout": "בערך {{count}}",
     "remaining": "נותרו {{count}}",

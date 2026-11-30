@@ -2,7 +2,6 @@
   "main": {
     "toolTipHeader": "Stretchly - Mola hatırlatıcı uygulama",
     "resumingBreaks": "Molalara devam ediliyor",
-    "downloadLatestVersion": "Son sürümü indir",
     "skipToTheNext": "Bir sonrakine geç",
     "resume": "Devam et",
     "pause": "Durdur",
@@ -11,7 +10,6 @@
     "resetBreaks": "Molaları sıfırla",
     "quitStretchly": "Stretchly'den çık",
     "preferences": "Tercihler",
-    "syncPreferences": "Ayarları Eşzamanla",
     "advancedPreferences": "Gelişmiş tercihler",
     "cancel": "İptal",
     "continue": "Devam",
@@ -55,9 +53,7 @@
       "dot": ".",
       "ourWebsite": "internet sitemizi ziyaret edin",
       "learnMore": "Stretchy hakkında daha çok şey öğrenmek istiyorsanız kılavuza göz atabilir, son sürümü indirebilir, veya destek için bizle iletişime geçebilirsiniz, ",
-      "checkNewVersion": "Uygulama güncellemelerini otomatik olarak kontrol et",
-      "version": "Sürüm ",
-      "latestVersion": "Son sürüm "
+      "version": "Sürüm "
     },
     "settings": {
       "allScreens": "Molaları tüm monitörlerde göster",
@@ -105,9 +101,7 @@
       "loveStretchly": "Strechly'i seviyor musunuz?"
     }
   },
-  "process": {
-    "newVersionAvailable": "Yeni sürüm çıktı!"
-  },
+  "process": {},
   "welcome": {
     "title": "Stretchly'ye hoş geldiniz",
     "breakTimeReminderApp": "Mola hatırlatıcı uygulama",
@@ -163,8 +157,6 @@
     "useIdeasFromSettings": "Yapılandırma dosyasındaki mola fikirlerini kullan",
     "customIdeasInfo": "Yapılandırma dosyasını düzenleyerek özel mola fikirlerinizi kullanmanıza olanak sağlar. (İleri seviye kullanıcılar için.)",
     "customIdeas": "Özel fikirler:",
-    "newVersionNotification": "Yeni sürüm çıktığında beni haberdar et",
-    "newVersion": "Yeni sürüm:",
     "beforeLongBreak": "Uzun Mola:",
     "notificationsInfo": "Molalara hazırlanmanız için, molalardan önce bildirim gösterilir.",
     "notifications": "Mola bildirimleri:",

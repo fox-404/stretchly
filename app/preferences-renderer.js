@@ -1,13 +1,9 @@
-import VersionChecker from './utils/versionChecker.js'
 import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
 import './platform.js'
 
-const versionChecker = new VersionChecker()
-
 window.onload = async (e) => {
-  let versionCheckStarted = false
   const bounds = await window.stretchly.getWindowBounds()
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
     const imagesWithDarkVersion = document.querySelectorAll('[data-has-dark-version]')
@@ -109,17 +105,6 @@ window.onload = async (e) => {
   })
 
   function renderSettings (settings, attachEvents = false) {
-    document.querySelector('#checkNewVersion').closest('div').classList.toggle('hidden', settings.disableAppUpdateFeatures)
-    if (!settings.disableAppUpdateFeatures && !versionCheckStarted) {
-      versionCheckStarted = true
-      const label = document.querySelector('.latest-version')
-      versionChecker.latest()
-        .then(version => { label.textContent = version.replace('v', '') })
-        .catch(exception => {
-          console.error(exception)
-          label.textContent = 'N/A'
-        })
-    }
     document.querySelectorAll('[data-strict-mode]').forEach(element => {
       element.classList.toggle('hidden', settings.hideStrictModePreferences)
     })

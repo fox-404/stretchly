@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini pause om $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pause om $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Genoptag pauser",
-    "downloadLatestVersion": "Hent den nyeste version",
     "toLongBreak": "Pause",
     "toMiniBreak": "Mini pause",
     "skipToTheNext": "Spring til næste..",
@@ -19,8 +18,7 @@
     "continue": "Fortsæt",
     "cancel": "Afbryd",
     "preferences": "Indstillinger",
-    "advancedPreferences": "Avancerede indstillinger",
-    "syncPreferences": "Synkroniser indstillinger"
+    "advancedPreferences": "Avancerede indstillinger"
   },
   "break": {
     "postpone": "…vent en lille smule",
@@ -89,14 +87,12 @@
     "about": {
       "tagline": "Pause påmindelses app",
       "version": "Version ",
-      "latestVersion": "Nyeste version ",
       "learnMore": "For at lære mere om Stretchlys funktioner, se en vejledning, hent den nyeste version eller kontakt os for support,",
       "ourWebsite": "besøg vores hjemmeside",
       "dot": ".",
       "developedBy": "Udviklet af",
       "janH": "Jan Hovancik",
-      "designedBy": "Ikon og UI design af Colin Shanley",
-      "checkNewVersion": "Tjek automatisk for app opdateringer"
+      "designedBy": "Ikon og UI design af Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Elsker du Stretchly?",
@@ -106,13 +102,16 @@
     }
   },
   "advancedPreferences": {
+    "0": "Første skærm",
+    "1": "Anden Skærm",
+    "2": "Tredje Skærm",
+    "3": "Fjerde skærm",
+    "4": "Femte skærm",
     "title": "Avancerede indstillinger",
     "notifications": "Pause notifikationer:",
     "notificationsInfo": "System notifikationer vises før pauser states for, at du kan forberede dig.",
     "beforeLongBreak": "Lang pause:",
     "beforeMiniBreak": "Mini pause:",
-    "newVersion": "Ny version:",
-    "newVersionNotification": "Fortæl mig når der er en ny version",
     "customIdeas": "Dine idéer:",
     "customIdeasInfo": "Giver dig mulighed for, at lave dine egne pause beskeder ved, at ændre i konfigurations filer. (For avanceret brugere.)",
     "useIdeasFromSettings": "Brug pause beskeder fra konfigurations filer",
@@ -139,11 +138,6 @@
     "light": "Lys",
     "dark": "Mørk",
     "system": "System",
-    "0": "Første skærm",
-    "3": "Fjerde skærm",
-    "2": "Tredje Skærm",
-    "1": "Anden Skærm",
-    "4": "Femte skærm",
     "opacityTheme": "Tema gennemsigtighed:",
     "showBreaksAsRegularWindowsInfo": "Hvis slået til vil Pause vinduer blive fokusserbare, de vil ikke være \"Altid øverst\" længere og de vil også vises i taskbaren.",
     "showBreaksAsRegularWindowsTitle": "Funger som almindeligt vindue:",
@@ -178,9 +172,7 @@
     "remaining": "{{count}} tilbage",
     "inAbout": "omkring {{count}}"
   },
-  "process": {
-    "newVersionAvailable": "Ny version er tilgængelig!"
-  },
+  "process": {},
   "welcome": {
     "title": "Velkommen til Stretchly",
     "breakTimeReminderApp": "Pause påmindelses app",

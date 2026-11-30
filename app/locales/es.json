@@ -4,7 +4,6 @@
     "miniBreakIn": "Descanso corto en $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Descanso largo en $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Reanudando descansos",
-    "downloadLatestVersion": "Descarga la última versión",
     "toLongBreak": "Descanso largo",
     "toMiniBreak": "Descanso corto",
     "skipToTheNext": "Saltar hasta el siguiente",
@@ -19,8 +18,7 @@
     "continue": "Continuar",
     "cancel": "Cancelar",
     "preferences": "Configuración",
-    "advancedPreferences": "Preferencias avanzadas",
-    "syncPreferences": "Configuración de sincronización"
+    "advancedPreferences": "Preferencias avanzadas"
   },
   "break": {
     "postpone": "Posponer este descanso",
@@ -95,14 +93,12 @@
     "about": {
       "tagline": "Aplicación para notificar cuándo hacer descansos",
       "version": "Versión ",
-      "latestVersion": "Última versión ",
       "learnMore": "Para obtener más información sobre las funciones de Stretchly, vea un tutorial, descargue la última versión o contáctenos para obtener ayuda, ",
       "ourWebsite": "visite nuestro sitio web",
       "dot": ".",
       "developedBy": "Desarrollado por",
       "janH": "Jan Hovancik",
-      "designedBy": "Diseño de icono e interfaz de usuario por Colin Shanley",
-      "checkNewVersion": "Comprobar actualizaciones de la app automáticamente"
+      "designedBy": "Diseño de icono e interfaz de usuario por Colin Shanley"
     },
     "heart": {
       "loveStretchly": "¿Te encanta tu Stretchly?",
@@ -122,8 +118,6 @@
     "notificationsInfo": "Las notificaciones del sistema se muestran antes de los descansos para que te prepares para ellos.",
     "beforeLongBreak": "Descanso largo:",
     "beforeMiniBreak": "Descanso corto:",
-    "newVersion": "Nueva versión:",
-    "newVersionNotification": "Notificar cuando haya una nueva versión disponible",
     "customIdeas": "Ideas personalizadas:",
     "customIdeasInfo": "Le permite usar ideas personalizadas para los descansos editando el archivo de configuración. (Para usuarios avanzados.)",
     "useIdeasFromSettings": "Utilice ideas de descansos del archivo de configuración",
@@ -193,9 +187,7 @@
     "inAbout": "aproximadamente en {{count}}",
     "elapsed": "{{count}} transcurridos"
   },
-  "process": {
-    "newVersionAvailable": "¡Nueva versión disponible!"
-  },
+  "process": {},
   "welcome": {
     "title": "Bienvenido a Stretchly",
     "breakTimeReminderApp": "Aplicación para notificar cuándo hacer descansos",

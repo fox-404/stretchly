@@ -57,8 +57,6 @@
     "longBreaks": "Lange pauser:",
     "breakPostpone": "Utsettelse av pauser:",
     "customIdeas": "Dine forslag:",
-    "newVersionNotification": "Gi meg beskjed når en ny versjon er tilgjengelig",
-    "newVersion": "Ny versjon:",
     "beforeMiniBreak": "Minipause:",
     "notifications": "Pausemerknader:",
     "title": "Avanserte innstillinger",
@@ -90,9 +88,7 @@
       "janH": "Jan Hovancik",
       "developedBy": "Utviklet av",
       "dot": ".",
-      "ourWebsite": "besøk vår nettside",
-      "latestVersion": "Siste versjon ",
-      "checkNewVersion": "Se automatisk etter oppdatering"
+      "ourWebsite": "besøk vår nettside"
     },
     "theme": {
       "monochrome": "Ensfarget",
@@ -176,9 +172,7 @@
     "breakTimeReminderApp": "Pausepåminnelsesprogrammet",
     "title": "Velkommen til Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Ny versjon tilgjengelig!"
-  },
+  "process": {},
   "break": {
     "title": "På tide med en pause!",
     "finish": "Avslutt denne pausen",
@@ -186,7 +180,6 @@
     "postpone": "Utsett denne pausen"
   },
   "main": {
-    "syncPreferences": "Synkroniseringsinnstillinger",
     "advancedPreferences": "Avanserte innstillinger",
     "preferences": "Innstillinger",
     "cancel": "Avbryt",
@@ -202,7 +195,6 @@
     "skipToTheNext": "Gå til neste",
     "toMiniBreak": "Minipause",
     "toLongBreak": "Lang pause",
-    "downloadLatestVersion": "Last ned siste versjon",
     "resumingBreaks": "Gjenopptar pauser",
     "longBreakIn": "Lang pause om $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Minipause om $t(utils.seconds, {'count': {{seconds}} })",

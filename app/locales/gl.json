@@ -4,7 +4,6 @@
     "miniBreakIn": "Repouso pequeno en $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Repouso longo en $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "A retomar os descansos",
-    "downloadLatestVersion": "Baixar a última versión",
     "toLongBreak": "Repouso longo",
     "toMiniBreak": "Repouso pequeno",
     "skipToTheNext": "Saltar ao seguinte",
@@ -19,8 +18,7 @@
     "continue": "Continuar",
     "cancel": "Cancelar",
     "preferences": "Configuración",
-    "advancedPreferences": "Preferencias avanzadas",
-    "syncPreferences": "Configuración de sincronización"
+    "advancedPreferences": "Preferencias avanzadas"
   },
   "break": {
     "postpone": "Adiar este descanso",
@@ -95,8 +93,6 @@
     "about": {
       "tagline": "A aplicación para lembrar acougar",
       "version": "Versión ",
-      "latestVersion": "Última versión ",
-      "checkNewVersion": "Comprobar actualizacións de maneira automática",
       "learnMore": "Para aprender acerca das funcións de Stretchly, ver un titorial, descargar a última versión ou contactar connosco para obter axuda, ",
       "ourWebsite": "visita a nosa web",
       "dot": ".",
@@ -122,8 +118,6 @@
     "notificationsInfo": "As notificacións do sistema amósanse antes dos descansos para que te prepares para eles.",
     "beforeLongBreak": "Repouso longo:",
     "beforeMiniBreak": "Repouso pequeno:",
-    "newVersion": "Versión nova:",
-    "newVersionNotification": "Notificar cando exista una nova versión",
     "customIdeas": "Ideas personalizadas:",
     "customIdeasInfo": "Permítelle utilizalas ideas da pausa personalizadas editando o ficheiro da configuración. (Para usuarios avanzados.)",
     "useIdeasFromSettings": "Usar ideas para os descansos do ficheiro de configuración",
@@ -187,9 +181,7 @@
     "hours_other": "{{count}} horas",
     "elapsed": "{{count}} transcorridos"
   },
-  "process": {
-    "newVersionAvailable": "Nova versión dispoñíbel!"
-  },
+  "process": {},
   "welcome": {
     "title": "Benvido a Stretchly",
     "breakTimeReminderApp": "A aplicación para lembrar acougar",

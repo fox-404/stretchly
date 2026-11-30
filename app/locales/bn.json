@@ -2,7 +2,6 @@
   "main": {
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} }) সেকেন্ডের মধ্যে দীর্ঘ বিরতি",
     "resumingBreaks": "বিরতি শুরু হচ্ছে",
-    "downloadLatestVersion": "নতুন ভার্সন ডাউনলোড করুন",
     "toLongBreak": "দীর্ঘ বিরতি",
     "skipToTheNext": "পরেরটাতে যান",
     "resume": "বিরতি শুরু করুন",

@@ -9,7 +9,6 @@
     "resetBreaks": "Restablir Pauses",
     "miniBreakIn": "Mini Pausa en $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Reprenent pauses",
-    "downloadLatestVersion": "Descarrega l'última versió",
     "toLongBreak": "Pausa Llarga",
     "toMiniBreak": "Mini Pausa",
     "resume": "Reprendre Pauses",
@@ -18,7 +17,6 @@
     "continue": "Continua",
     "cancel": "Cancel·la",
     "preferences": "Preferències",
-    "syncPreferences": "Preferències de sincronització",
     "restoreDefaults": "Restaurar valors per defecte",
     "advancedPreferences": "Preferències avançades"
   },
@@ -75,14 +73,12 @@
     },
     "about": {
       "version": "Versió ",
-      "checkNewVersion": "Comprovar si hi ha actualitzacions disponibles automàticament",
       "ourWebsite": "visiti la nostra pàgina web",
       "dot": ".",
       "developedBy": "Desenvolupat per",
       "janH": "Jan Hovancik",
       "designedBy": "Icona i disseny UI per Colin Shanley",
       "tagline": "L'Aplicació que et recorda fer pauses",
-      "latestVersion": "Darrera versió ",
       "learnMore": "Per saber més de les funcions de Stretchly, mireu un tutorial, descarregueu l'última versió o contacteu-nos per obtenir assistència, "
     },
     "heart": {
@@ -102,10 +98,12 @@
   },
   "advancedPreferences": {
     "0": "Primer monitor",
+    "1": "Segon monitor",
+    "2": "Tercer monitor",
+    "3": "Quart monitor",
     "4": "Cinquè monitor",
     "title": "Preferències avançades",
     "beforeLongBreak": "Pausa Llarga:",
-    "newVersionNotification": "Notificar quan una nova versió estigui disponible",
     "customIdeas": "Idees personalitzades:",
     "useIdeasFromSettings": "Utilitza idees de descans del fitxer de configuració",
     "miniBreaks": "Mini Pauses:",
@@ -146,13 +144,9 @@
     "screenInfo": "Quan mostrar pauses a tots els monitors està desactivat, pots triar a quin vols mostrar les Pauses.",
     "currentTimeInBreaks": "Temps actual",
     "showCurrentTimeInBreaks": "Mostra l'hora local a la finestra de pausa",
-    "1": "Segon monitor",
-    "2": "Tercer monitor",
-    "3": "Quart monitor",
     "notifications": "Notificacions de pauses:",
     "notificationsInfo": "Les notificacions del sistema es mostren abans d'una pausa per ajudar-vos a preparar-vos-hi.",
     "beforeMiniBreak": "Mini Pausa:",
-    "newVersion": "Versió Nova:",
     "customIdeasInfo": "Permet utilitzar idees personalitzades de descans editant el fitxer de configuració. (Per usuaris avançats)",
     "breakPostponeInfo": "Pots ajornar pauses, si està habilitat a les Preferències. Els paràmetres següents et permeten especificar quan, durant quant de temps i les vegades que es pot ajornar una pausa.",
     "breakPostpone": "Ajornament de pauses:",
@@ -188,9 +182,7 @@
     "breakTimeReminderApp": "L'Aplicació que et recorda fer pauses",
     "getStarted": "Començar"
   },
-  "process": {
-    "newVersionAvailable": "Nova versió disponible!"
-  },
+  "process": {},
   "longBreakIdeas": {
     "abi": {
       "title": "Visualització imaginativa",

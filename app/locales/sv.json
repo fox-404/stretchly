@@ -4,7 +4,6 @@
     "miniBreakIn": "Kort paus om $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lång paus om $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Återupptar pauser",
-    "downloadLatestVersion": "Hämta den senaste versionen",
     "toLongBreak": "Ta en lång paus",
     "toMiniBreak": "Ta en kort paus",
     "skipToTheNext": "Hoppa till nästa",
@@ -19,8 +18,7 @@
     "continue": "Fortsätt",
     "cancel": "Avbryt",
     "preferences": "Inställningar",
-    "advancedPreferences": "Avancerade inställningar",
-    "syncPreferences": "Synkroniseringsinställningar"
+    "advancedPreferences": "Avancerade inställningar"
   },
   "break": {
     "postpone": "Skjut upp pausen",
@@ -94,14 +92,12 @@
     "about": {
       "tagline": "Appen för pauspåminnelser",
       "version": "Version ",
-      "latestVersion": "Senaste version ",
       "learnMore": "Du kan läsa om Stretchlys funktioner, se en handledning, hämta den senaste versionen eller få support genom att ",
       "ourWebsite": "besöka vår webbplats",
       "dot": ".",
       "developedBy": "Utvecklad av",
       "janH": "Jan Hovancik",
-      "designedBy": "Ikon- och användargränssnittsdesign av Colin Shanley",
-      "checkNewVersion": "Sök automatiskt efter nya versioner"
+      "designedBy": "Ikon- och användargränssnittsdesign av Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Gillar du Stretchly?",
@@ -121,8 +117,6 @@
     "notificationsInfo": "Systemaviseringar visas före pauser så att du hinner förbereda dig.",
     "beforeLongBreak": "Lång paus:",
     "beforeMiniBreak": "Kort paus:",
-    "newVersion": "Ny version:",
-    "newVersionNotification": "Avisera när en ny version är tillgänglig",
     "customIdeas": "Anpassade pausidéer:",
     "customIdeasInfo": "Använd egna pausidéer genom att redigera konfigurationsfilen. (För avancerade användare.)",
     "useIdeasFromSettings": "Använd pausidéer från konfigurationsfilen",
@@ -186,9 +180,7 @@
     "inAbout": "om ungefär {{count}}",
     "elapsed": "{{count}} har gått"
   },
-  "process": {
-    "newVersionAvailable": "Ny version är tillgänglig!"
-  },
+  "process": {},
   "welcome": {
     "title": "Välkommen till Stretchly",
     "breakTimeReminderApp": "Appen för pauspåminnelser",

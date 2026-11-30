@@ -8,12 +8,10 @@
     "restoreDefaults": "إستعادة الضبط الإفتراضي",
     "continue": "تابع",
     "cancel": "إلغاء",
-    "syncPreferences": "مزامنة التفضيلات",
     "toLongBreak": "إستراحة مطوّلة",
     "toolTipHeader": "Stretchly - تطبيق التذكير لأخذ الإستراحات",
     "longBreakIn": "إستراحة مطوّلة خلال $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "إستكمال الإستراحة",
-    "downloadLatestVersion": "تحميل أحدث إصدار",
     "toMiniBreak": "إستراحة مصغّرة",
     "skipToTheNext": "تخطي نحو التالي",
     "pause": "أوقف الإستراحة",
@@ -69,8 +67,6 @@
     "about": {
       "tagline": "تطبيق التذكير بأخذ الإستراحات",
       "version": "الإصدار ",
-      "latestVersion": "أحدث إصدار ",
-      "checkNewVersion": "تفحّص من التحديثات تلقائياً",
       "ourWebsite": "زيارة الموقع",
       "learnMore": "لمعرفة المزيد حول ميزات Stretchly أو عرض برنامج تعليمي أو تنزيل أحدث إصدار أو اتصل بنا للحصول على الدعم. ",
       "developedBy": "قام بالتطوير",
@@ -115,7 +111,6 @@
     "notifications": "إشعارات الإستراحات:",
     "notificationsInfo": "تظهر إشعارات النظام قبل بدء الإستراحات بقليل لكي تستعد لها.",
     "beforeLongBreak": "الإستراحة المطوّلة:",
-    "newVersionNotification": "تنبيه عندما يتاح إصدار جديد",
     "breakPostpone": "تأجيل الإستراحات:",
     "breakPostponeInfo": "في حالة التشغيل في التفضيلات الرئيسية ، يمكنك تأجيل الإستراحات. تسمح لك الإعدادات التالية بتحديد وقت ومدة وعدد المرات التي يمكنك فيها تأجيل الاستراحة.",
     "miniBreaks": "الإستراحات المصغّرة:",
@@ -144,7 +139,6 @@
     "screen": "مراقبة الإستراحات:",
     "showOnMonitor": "إظهار الإستراحات",
     "primary": "الشاشة الرئيسية",
-    "newVersion": "إصدار جديد:",
     "beforeMiniBreak": "الإستراحة المصغّرة:",
     "customIdeas": "أفكار مخصصّة:",
     "customIdeasInfo": "يمكنك إضافة أفكار للإستراحات عن طريق تحرير ملف configuration (للمستخدمين المتقدمين)",
@@ -205,9 +199,7 @@
     "title": "حان الوقت لأخذ إستراحة!",
     "finish": "أنهِ هذه الاستراحة"
   },
-  "process": {
-    "newVersionAvailable": "نسخة جديدة متاحة!"
-  },
+  "process": {},
   "miniBreakIdeas": {
     "aab": {
       "text": ".انظر ببطء إلى اليسار ، ثم اليمين"

@@ -1,6 +1,5 @@
 {
   "main": {
-    "syncPreferences": "Configurações de Sincronização",
     "advancedPreferences": "Preferências avançadas",
     "preferences": "Configurações",
     "cancel": "Cancelar",
@@ -16,7 +15,6 @@
     "skipToTheNext": "Passar à próxima",
     "toMiniBreak": "Pausa Curta",
     "toLongBreak": "Pausa Longa",
-    "downloadLatestVersion": "Descarregar a última versão",
     "resumingBreaks": "Resumindo pausas",
     "miniBreakIn": "Pausa curta em $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Pausa longa em $t(utils.seconds, {'count': {{seconds}} })",
@@ -41,9 +39,7 @@
     "breakTimeReminderApp": "Apps para lembrá-lo de fazer pausas",
     "title": "Bem-vindo ao Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Nova versão disponível!"
-  },
+  "process": {},
   "utils": {
     "inAbout": "em aproximadamente {{count}}",
     "remaining": "{{count}} restantes",
@@ -67,6 +63,11 @@
     "none_other": "{{count}}"
   },
   "advancedPreferences": {
+    "0": "Primeiro monitor",
+    "1": "Segundo monitor",
+    "2": "Terceiro monitor",
+    "3": "Quarto monitor",
+    "4": "Quinto monitor",
     "showBreaksAsRegularWindows": "Mostrar pausas como janelas comuns",
     "showBreaksAsRegularWindowsInfo": "Quando ativada, a janela de pausa se tornará focalizável, elas não estarão mais \"Sempre no topo\" e também aparecerão na barra de tarefas.",
     "showBreaksAsRegularWindowsTitle": "Atuar como uma janela comum:",
@@ -103,8 +104,6 @@
     "useIdeasFromSettings": "Use as pausas do ficheiro de configuração",
     "customIdeasInfo": "Permite que customize as pausas a editar o ficheiro de configuração. (Para utilizadores avançados.)",
     "customIdeas": "Ideias customizadas:",
-    "newVersionNotification": "Notificar quando uma nova versão estiver disponível",
-    "newVersion": "Nova versão:",
     "beforeMiniBreak": "Mini Pausa:",
     "beforeLongBreak": "Pausa Longa:",
     "notificationsInfo": "Sistema de Notificações, mostrar antes das pausas para deixar que se prepare para elas.",
@@ -115,12 +114,7 @@
     "showOnMonitor": "Mostrar pausas ligado",
     "primary": "Monitor primário",
     "cursor": "Seguir cursor",
-    "0": "Primeiro monitor",
-    "2": "Terceiro monitor",
-    "4": "Quinto monitor",
     "currentTimeInBreaks": "Hora atual",
-    "3": "Quarto monitor",
-    "1": "Segundo monitor",
     "showCurrentTimeInBreaks": "Mostrar a hora local atual na janela de pausa",
     "showTrayIcon": "Mostrar ícone da barra de menu",
     "toShowTrayIcon": "Mostrar ícone do Stretchly na barra de menu"
@@ -139,10 +133,8 @@
       "dot": ".",
       "ourWebsite": "visite nosso website",
       "learnMore": "Para aprender mais sobre características do Stretchly, veja um tutorial, descarregue a última versão ou contate-nos para suporte, ",
-      "latestVersion": "Última versão ",
       "version": "Versão ",
-      "tagline": "App para lembrá-lo de fazer pausas",
-      "checkNewVersion": "Verifique automaticamente atualizações para a aplicação"
+      "tagline": "App para lembrá-lo de fazer pausas"
     },
     "theme": {
       "snowWhite": "Branco Neve",

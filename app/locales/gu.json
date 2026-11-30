@@ -4,7 +4,6 @@
     "miniBreakIn": "લઘુ વિરામ $t(utils.seconds, {'count': {{seconds}} }) માં",
     "longBreakIn": "લાંબો વિરામ $t(utils.seconds, {'count': {{seconds}} }) માં",
     "resumingBreaks": "વિરામ ફરી શરૂ થાય છે",
-    "downloadLatestVersion": "નવીનતમ સંસ્કરણ ડાઉનલોડ કરો",
     "toLongBreak": "લાંબો વિરામ",
     "toMiniBreak": "લઘુ વિરામ",
     "skipToTheNext": "આગલા પર જાઓ",
@@ -19,8 +18,7 @@
     "continue": "જારી રાખો",
     "cancel": "રદ કરો",
     "preferences": "પસંદગીઓ",
-    "advancedPreferences": "અદ્યતન પસંદગીઓ",
-    "syncPreferences": "સમન્વય પસંદગીઓ"
+    "advancedPreferences": "અદ્યતન પસંદગીઓ"
   },
   "break": {
     "postpone": "આ વિરામ મુલતવી રાખો",
@@ -88,7 +86,6 @@
     "about": {
       "tagline": "વિરામ સમય યાદ કરાવતી એપ્લિકેશન",
       "version": "સંસ્કરણ ",
-      "latestVersion": "નવીનતમ સંસ્કરણ ",
       "learnMore": "સ્ટ્રેચલી સુવિધાઓ વિશે વધુ જાણવા, ટ્યુટોરીયલ જોવા, નવીનતમ સંસ્કરણ ડાઉનલોડ કરવા અથવા સપોર્ટ માટે અમારો સંપર્ક કરો,",
       "ourWebsite": "અમારી વેબસાઇટ ની મુલાકાત લો",
       "dot": ".",
@@ -109,8 +106,6 @@
     "notificationsInfo": "સિસ્ટમ સૂચનાઓ તમને તેની તૈયારી કરવા માટે વિરામ પહેલાં બતાવવામાં આવે છે.",
     "beforeLongBreak": "લાંબો વિરામ:",
     "beforeMiniBreak": "લઘુ વિરામ:",
-    "newVersion": "નવું સંસ્કરણ:",
-    "newVersionNotification": "જ્યારે નવું સંસ્કરણ ઉપલબ્ધ હોય ત્યારે સૂચિત કરો",
     "customIdeas": "કસ્ટમ વિચારો:",
     "customIdeasInfo": "કન્ફિગરેશન ફાઇલને સંપાદિત કરીને તમને કસ્ટમ વિરામ વિચારોનો ઉપયોગ કરવાની મંજૂરી આપે છે. (અદ્યતન વપરાશકર્તાઓ માટે.)",
     "useIdeasFromSettings": "કન્ફિગરેશન ફાઇલમાંથી વિરામ વિચારોનો ઉપયોગ કરો",
@@ -161,9 +156,7 @@
     "remaining": "{{count}} બાકી",
     "inAbout": "લગભગ {{count}} માં"
   },
-  "process": {
-    "newVersionAvailable": "નવું સંસ્કરણ ઉપલબ્ધ છે!"
-  },
+  "process": {},
   "welcome": {
     "title": "સ્ટ્રેચલી પર આપનું સ્વાગત છે",
     "breakTimeReminderApp": "વિરામ સમય યાદ કરાવતી એપ્લિકેશન",

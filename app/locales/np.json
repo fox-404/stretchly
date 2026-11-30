@@ -4,7 +4,6 @@
     "miniBreakIn": "अर्को छोटो ब्रेक पुनः $t(utils.seconds, {'count': {{seconds}} }) मा सुरु हुन्छ । ",
     "longBreakIn": "अर्को लामो ब्रेक पुनः $t(utils.seconds, {'count': {{seconds}} }) मा सुरु हुन्छ ।",
     "resumingBreaks": "पुनः ब्रेक सुरु गर्दै ।",
-    "downloadLatestVersion": "नयाँ संस्करण डाउनलोड गर्नुहोस् ।",
     "toLongBreak": "लामो ब्रेक ।",
     "toMiniBreak": "छोटो ब्रेक ।",
     "skipToTheNext": "अर्को ब्रेकमा जानुहोस् ।",
@@ -86,7 +85,6 @@
     "about": {
       "tagline": "ब्रेक समय रिमाइन्डर एप्लिकेशन ।",
       "version": "संस्करण ",
-      "latestVersion": "पछिल्लो संस्करण ",
       "learnMore": "Stretchly को सुविधाहरूको बारेमा अधिक जान्नको लागि, ट्यूटोरियल हेर्नुहोस्, भर्खरको संस्करण डाउनलोड गर्नुहोस् वा समर्थनका लागि हामीलाई सम्पर्क गर्नुहोस् । ",
       "ourWebsite": "हाम्रो वेबसाइटको भ्रमण गर्नुहोस्",
       "dot": "."
@@ -104,8 +102,6 @@
     "notificationsInfo": "प्रणाली सूचना ,तपाईंलाई यसको लागि तयार गर्न ब्रेकको अघि देखाइने छ ।",
     "beforeLongBreak": "लामो ब्रेक:",
     "beforeMiniBreak": "छोटो ब्रेक:",
-    "newVersion": "नयाँ संस्करण:",
-    "newVersionNotification": "सूचित गर्नुहोस् जब नयाँ संस्करण उपलब्ध हुन्छ ।",
     "customIdeas": "अनुकूलन विचारहरु:",
     "customIdeasInfo": "तपाईंलाई कन्फिगरेसन फाइल सम्पादन गरेर कस्टम ब्रेक आईडियाहरू प्रयोग गर्न अनुमति दीइन्छ ।(advanced प्रयोगकर्ताहरूको लागि मात्र ।)",
     "useIdeasFromSettings": "कन्फिगरेसन फाइलबाट ब्रेक आईडियाहरू प्रयोग गर्नुहोस्",
@@ -151,9 +147,7 @@
     "remaining": "{{count}} बाँकी",
     "inAbout": "{{count}} पछि सुचारु गरिदै ।"
   },
-  "process": {
-    "newVersionAvailable": "नयाँ संस्करण उपलब्ध छ!"
-  },
+  "process": {},
   "welcome": {
     "title": "Stretchly मा तपाईंको स्वागत छ । ",
     "breakTimeReminderApp": "ब्रेक समय रिमाइन्डर एप्लिकेशन",

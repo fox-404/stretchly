@@ -1,6 +1,5 @@
 import defaultLongBreakIdeas from './defaultLongBreakIdeas.js'
 import defaultMiniBreakIdeas from './defaultMiniBreakIdeas.js'
-import { insideFlatpak, insideWindowsStore, insideSnap, insideWindowsPortable } from './utils.js'
 
 export default {
   miniBreakDuration: 20000,
@@ -24,6 +23,8 @@ export default {
   miniBreakPostponableDurationPercent: 30,
   longBreakPostponesLimit: 1,
   longBreakPostponableDurationPercent: 30,
+  snoozeEnabled: true,
+  snoozeTime: 300000,
   longBreakColor: '#478484',
   miniBreakColor: '#478484',
   breakBackgroundImage: false,
@@ -42,7 +43,6 @@ export default {
   allScreens: true,
   useIdeasFromSettings: false,
   language: 'en',
-  notifyNewVersion: true,
   isFirstRun: true,
   posLatitude: 0.0,
   posLongitude: 0.0,
@@ -57,7 +57,6 @@ export default {
   endBreakShortcut: 'CmdOrCtrl+X',
   breakWindowWidth: 0.85,
   breakWindowHeight: 0.85,
-  checkNewVersion: true,
   longBreakIdeas: defaultLongBreakIdeas,
   miniBreakIdeas: defaultMiniBreakIdeas,
   showBreaksAsRegularWindows: false,
@@ -78,6 +77,7 @@ export default {
   currentTimeInBreaks: false,
   currentTimeInBreaksFontSize: 28,
   currentTimeInBreaksFormat: 'tt',
+  hideCountdown: false,
   showTrayIcon: true,
   skipToNextScheduledBreakShortcut: '',
   skipToNextMiniBreakShortcut: '',
@@ -86,10 +86,8 @@ export default {
   startLastBreakAgainShortcut: '',
   showTrayMenuInStrictMode: false,
   customPreferencesMessage: '',
-  disableAppUpdateFeatures: insideFlatpak() || insideWindowsStore() || insideSnap() || insideWindowsPortable(),
   hidePreferencesFileLocation: false,
   hideStrictModePreferences: false,
-  hideSyncPreferences: false,
   miniBreakManualFinish: false,
   longBreakManualFinish: false,
   breakHealthMode: false,

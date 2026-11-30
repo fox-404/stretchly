@@ -4,7 +4,6 @@
     "miniBreakIn": "Mini-Pause in $t(utils.seconds, {'count': {{seconds}} })",
     "longBreakIn": "Lange Pause in $t(utils.seconds, {'count': {{seconds}} })",
     "resumingBreaks": "Pausen fortsetzen",
-    "downloadLatestVersion": "Neueste Version herunterladen",
     "toLongBreak": "Lange Pause",
     "toMiniBreak": "Mini-Pause",
     "skipToTheNext": "Springe zur nächsten",
@@ -19,8 +18,7 @@
     "continue": "Fortsetzen",
     "cancel": "Abbrechen",
     "preferences": "Einstellungen",
-    "advancedPreferences": "Erweiterte Einstellungen",
-    "syncPreferences": "Einstellungen synchronisieren"
+    "advancedPreferences": "Erweiterte Einstellungen"
   },
   "break": {
     "postpone": "Diese Pause aufschieben",
@@ -91,14 +89,12 @@
     "about": {
       "tagline": "Die Pausen-Erinnerungs-App",
       "version": "Version ",
-      "latestVersion": "Neueste Version ",
       "learnMore": "Um mehr über die Funktionen von Stretchly zu erfahren, unser Tutorial anzuschauen, die neueste Version herunterzuladen oder uns für Support zu kontaktieren, ",
       "ourWebsite": "besuche unsere Website",
       "dot": ".",
       "developedBy": "Entwickelt von",
       "janH": "Jan Hovancik",
-      "designedBy": "Symbol und Design der Benutzeroberfläche von Colin Shanley",
-      "checkNewVersion": "Automatisch nach App-Updates suchen"
+      "designedBy": "Symbol und Design der Benutzeroberfläche von Colin Shanley"
     },
     "heart": {
       "loveStretchly": "Gefällt dir Stretchly?",
@@ -118,8 +114,6 @@
     "notificationsInfo": "Die Systembenachrichtigung wird vor den Pausen angezeigt, damit du dich darauf vorbereiten kannst.",
     "beforeLongBreak": "Lange Pause:",
     "beforeMiniBreak": "Mini-Pause:",
-    "newVersion": "Neue Version:",
-    "newVersionNotification": "Benachrichtigen, wenn eine neue Version verfügbar ist",
     "customIdeas": "Eigene Ideen:",
     "customIdeasInfo": "Ermöglicht die Verwendung benutzerdefinierter Pausenideen durch Bearbeiten der Konfigurationsdatei. (Für fortgeschrittene Benutzer.)",
     "useIdeasFromSettings": "Eigene Pausenideen aus der Konfigurationsdatei verwenden",
@@ -183,9 +177,7 @@
     "inAbout": "in etwa {{count}}",
     "elapsed": "{{count}} vergangen"
   },
-  "process": {
-    "newVersionAvailable": "Neue Version ist verfügbar!"
-  },
+  "process": {},
   "welcome": {
     "title": "Willkommen bei Stretchly",
     "breakTimeReminderApp": "Die App zur Pausenerinnerung",

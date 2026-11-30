@@ -56,10 +56,8 @@
       "dot": ".",
       "ourWebsite": "kunjungi situs web kami",
       "learnMore": "Untuk mengetahui lebih lanjut tentang fitur Stretchly, melihat tutorial, mengunduh versi terbaru, atau menghubungi kami untuk dukungan, ",
-      "latestVersion": "Versi terbaru ",
       "version": "Versi ",
-      "tagline": "Aplikasi pengingat waktu istirahat",
-      "checkNewVersion": "Periksa pembaruan aplikasi secara otomatis"
+      "tagline": "Aplikasi pengingat waktu istirahat"
     },
     "settings": {
       "restoreDefaults": "Pulihkan pengaturan awal",
@@ -100,9 +98,7 @@
     "breakTimeReminderApp": "Aplikasi pengingat waktu istirahat",
     "title": "Selamat datang di Stretchly"
   },
-  "process": {
-    "newVersionAvailable": "Versi baru tersedia!"
-  },
+  "process": {},
   "utils": {
     "inAbout": "dalam sekitar {{count}}",
     "remaining": "{{count}} tersisa",
@@ -159,8 +155,6 @@
     "useIdeasFromSettings": "Gunakan ide istirahat dari berkas konfigurasi",
     "customIdeasInfo": "Memungkinkan Anda menggunakan ide istirahat kustom dengan mengedit berkas konfigurasi. (Untuk pengguna tingkat lanjut.)",
     "customIdeas": "Ide kustom:",
-    "newVersionNotification": "Beri tahu saat versi baru tersedia",
-    "newVersion": "Versi baru:",
     "beforeMiniBreak": "Istirahat mini:",
     "beforeLongBreak": "Istirahat panjang:",
     "notificationsInfo": "Notifikasi sistem yang ditampilkan sebelum istirahat agar Anda dapat mempersiapkan diri.",
@@ -180,7 +174,6 @@
     "toShowTrayIcon": "Tampilkan ikon Stretchly di tray"
   },
   "main": {
-    "syncPreferences": "Sinkronisasi Preferensi",
     "advancedPreferences": "Preferensi lanjutan",
     "preferences": "Preferensi",
     "cancel": "Batal",
@@ -196,7 +189,6 @@
     "skipToTheNext": "Lewati ke berikutnya",
     "toMiniBreak": "Istirahat mini",
     "toLongBreak": "Istirahat panjang",
-    "downloadLatestVersion": "Unduh versi terbaru",
     "resumingBreaks": "Melanjutkan istirahat",
     "longBreakIn": "Istirahat panjang dalam $t(utils.seconds, {'count': {{seconds}} })",
     "miniBreakIn": "Istirahat mini dalam $t(utils.seconds, {'count': {{seconds}} })",

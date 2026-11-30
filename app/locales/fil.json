@@ -17,16 +17,12 @@
     "toolTipHeader": "Stretchly - Ang app para sa pagpapaalala ng pagpahinga",
     "cancel": "Bawiin",
     "quitStretchly": "Itigil ang Stretchly",
-    "downloadLatestVersion": "I-download ang kasalukuyang version",
     "preferences": "Mga Kagustuhan",
-    "advancedPreferences": "Mga advanced na kagustuhan",
-    "syncPreferences": "Mga Kagustuhan para sa Sync"
+    "advancedPreferences": "Mga advanced na kagustuhan"
   },
   "preferences": {
     "about": {
-      "latestVersion": "Pinakabagong version ",
       "version": "Version ",
-      "checkNewVersion": "Awtomatikong mag tsek ng mga update ng app",
       "learnMore": "Para matuto pa tungkol sa mga feature ng Stretchly, manuod ng tutorial, i-download ang pinakabagong version o makipag-ugnayan sa amin para sa suporta. ",
       "ourWebsite": "bisitahin ang aming website",
       "dot": ".",
@@ -109,8 +105,6 @@
     "notifications": "Mga abiso sa pagpahinga:",
     "notificationsInfo": "Ipinapakita ang notification ng system bago ang mga pahinga upang hayaan kang maghanda para dito.",
     "beforeLongBreak": "Matagalang Pahinga:",
-    "newVersion": "Bagong version:",
-    "newVersionNotification": "Magabiso kapag mayroong bagong bersyon",
     "customIdeas": "Mga custom na ideya:",
     "useIdeasFromSettings": "Gumamit ng mga ideya ng pahinga mula sa configuration file",
     "breakPostpone": "Pagpapaliban ng mga pahinga:",
@@ -172,9 +166,7 @@
     "hours_one": "{{count}} oras",
     "hours_other": "{{count}} oras"
   },
-  "process": {
-    "newVersionAvailable": "Bagong bersyon ay magagamit!"
-  },
+  "process": {},
   "welcome": {
     "title": "Welcome sa Stretchly",
     "breakTimeReminderApp": "Ang app ng paalala sa oras ng pahinga",

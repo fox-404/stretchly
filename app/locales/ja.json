@@ -7,7 +7,6 @@
     "toolTipHeader": "Stretchly - 休憩時間リマインダアプリ",
     "longBreakIn": "$t(utils.seconds, {'count': {{seconds}} })後に長い休憩をしましょう",
     "resumingBreaks": "休憩を再開します",
-    "downloadLatestVersion": "最新版をダウンロード",
     "toLongBreak": "長い休憩",
     "skipToTheNext": "次の休憩までスキップ",
     "resume": "休憩を再開する",
@@ -19,8 +18,7 @@
     "continue": "続ける",
     "cancel": "キャンセル",
     "preferences": "設定",
-    "advancedPreferences": "詳細設定",
-    "syncPreferences": "同期設定"
+    "advancedPreferences": "詳細設定"
   },
   "preferences": {
     "schedule": {
@@ -86,10 +84,8 @@
       "trayIconStyleProgress": "休憩までの進捗"
     },
     "about": {
-      "checkNewVersion": "アプリを自動更新する",
       "tagline": "休憩時間通知アプリ",
       "version": "バージョン ",
-      "latestVersion": "最新版 ",
       "learnMore": "Stretchlyの機能についてより知りたい場合には、チュートリアルを読むか、最新版をダウンロードするか、もしくは我々にサポートのご連絡をお寄せ下さい。 ",
       "ourWebsite": "ウェブサイトはこちら",
       "dot": "。",
@@ -106,12 +102,15 @@
     "title": "Stretchlyの設定"
   },
   "advancedPreferences": {
-    "newVersionNotification": "アプリの更新がある場合に通知する",
+    "0": "1番目のモニター",
+    "1": "2番目のモニター",
+    "2": "3番目のモニター",
+    "3": "4番目のモニター",
+    "4": "5番目のモニター",
     "dark": "ダーク",
     "notificationsInfo": "システム通知は休憩前に準備時間を設けるために表示されます。",
     "beforeLongBreak": "長い休憩:",
     "beforeMiniBreak": "短い休憩:",
-    "newVersion": "アプリの更新:",
     "showWelcomeWindow": "次の起動時にようこそ画面を表示する",
     "volume": "音量:",
     "longBreakStartSound": "長い休憩の開始時の音",
@@ -122,11 +121,6 @@
     "showBreaksAsRegularWindowsTitle": "通常のウィンドウと同様に動作する:",
     "showBreaksAsRegularWindowsInfo": "有効時、休憩画面がフォーカス可能になり、常に最前面に表示されず、またタスクバーにも表示されるようになります。",
     "title": "詳細設定",
-    "0": "1番目のモニター",
-    "1": "2番目のモニター",
-    "2": "3番目のモニター",
-    "3": "4番目のモニター",
-    "4": "5番目のモニター",
     "notifications": "休憩の通知:",
     "customIdeas": "詳細設定:",
     "customIdeasInfo": "設定ファイルを編集することで詳細設定を行えます。(上級者向け)",
@@ -181,9 +175,7 @@
     "title": "休憩の時間です！",
     "finish": "休憩を終了する"
   },
-  "process": {
-    "newVersionAvailable": "アプリに更新があります！"
-  },
+  "process": {},
   "welcome": {
     "title": "Stretchlyにようこそ",
     "breakTimeReminderApp": "休憩時間通知アプリ",
