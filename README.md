@@ -1,3 +1,22 @@
+> ## 关于此 Fork / About this fork
+>
+> 本项目是 [fox-404/stretchly](https://github.com/fox-404/stretchly) 的定制版，基于上游 v1.22.1。
+> This is a customized build based on upstream v1.22.1.
+>
+> - **临时有事，等 5 分钟 / Snooze**：休息中点一下，5 分钟后重新弹出完整休息；可连续使用，强制模式同样生效。
+>   Click during a break to replay it in full after 5 minutes; repeatable, works in strict mode too.
+> - **隐藏倒计时 / Hide countdown**：隐藏休息窗口的剩余时间文字，保留进度条。
+>   Hide the remaining-time text while keeping the progress bar.
+> - **移除应用联网 / No app network calls**：删除版本检查和设置同步，CSP `connect-src` 设为 `'none'`。
+>   Version checking and preferences sync removed; CSP `connect-src` set to `'none'`.
+> - **轻量优化 / Lightweight tweaks**：休息窗口定时器 100ms → 250ms，按秒写 DOM，降低空闲开销。
+>   Break-window timer changed from 100ms to 250ms with per-second DOM writes.
+>
+> 完整改动清单见 [LOCAL-CHANGES.md](LOCAL-CHANGES.md)。 / See [LOCAL-CHANGES.md](LOCAL-CHANGES.md) for the full changelog.
+>
+> **注意 / Note**：下方原版文档保留作参考，其中「Sync Preferences」「版本检查」等章节不适用于本修改版。
+> The upstream documentation below is kept for reference; sections such as "Sync Preferences" do not apply to this fork.
+
 # Stretchly [![Awesome Humane Tech](https://raw.githubusercontent.com/humanetech-community/awesome-humane-tech/main/humane-tech-badge.svg?sanitize=true)](https://github.com/humanetech-community/awesome-humane-tech) [![Build Status](https://travis-ci.org/hovancik/stretchly.svg?branch=master)](https://travis-ci.org/hovancik/stretchly) [![JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/) [![codecov](https://codecov.io/gh/hovancik/stretchly/graph/badge.svg?token=eOjky4kr2j)](https://codecov.io/gh/hovancik/stretchly) [![Translation status](https://hosted.weblate.org/widgets/stretchly/-/stretchly/svg-badge.svg)](https://hosted.weblate.org/engage/stretchly/)
 
 <img src="stretchly_128x128.png" align="right" alt="Stretchly logo">
