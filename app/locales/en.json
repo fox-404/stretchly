@@ -69,7 +69,14 @@
       "enableStrictLong": "Enable Strict mode for Long breaks",
       "cantDisableBoth": "It is not possible to disable both types of breaks",
       "enableSnooze": "Enable \"busy now\" button (wait 5 minutes)",
-      "snoozeInfo": "Shows a button during breaks to pause for 5 minutes and try again. Can be used repeatedly."
+      "snoozeInfo": "Shows a button during breaks to pause for 5 minutes and try again. Can be used repeatedly.",
+      "snoozeStyle": "Button style:",
+      "snoozeStyleIcon": "Clock icon only",
+      "snoozeStyleIconText": "Icon and text",
+      "snoozeStyleText": "Text only",
+      "snoozeWindow": "Available from:",
+      "snoozeWindowTo": "to",
+      "snoozeWindowInfo": "The button is only shown during this daily time window. Identical start and end times mean all day."
     },
     "theme": {
       "appearance": "Appearance:",

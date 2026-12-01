@@ -30,6 +30,7 @@ import Command from './utils/commands.js'
 import { registerBreakShortcuts } from './utils/breakShortcuts.js'
 import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
+import { isWithinSnoozeWindow } from './utils/snoozeWindow.js'
 import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
 
@@ -868,7 +869,8 @@ function startMiniBreak () {
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
       calculateBackgroundColor(settings.get('miniBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage,
-      settings.get('snoozeEnabled'), settings.get('snoozeTime')]
+      settings.get('snoozeEnabled'), settings.get('snoozeTime'),
+      settings.get('snoozeStart'), settings.get('snoozeEnd'), settings.get('snoozeStyle')]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1040,7 +1042,8 @@ function startLongBreak () {
     return [idea, startTime, breakDuration, strictMode,
       postponable, postponableDurationPercent,
       calculateBackgroundColor(settings.get('longBreakColor')), danger, settings.get('breakHealthMode'), backgroundImage,
-      settings.get('snoozeEnabled'), settings.get('snoozeTime')]
+      settings.get('snoozeEnabled'), settings.get('snoozeTime'),
+      settings.get('snoozeStart'), settings.get('snoozeEnd'), settings.get('snoozeStyle')]
   })
 
   const contentDisplayId = displayManager.getContentDisplayId()
@@ -1249,6 +1252,11 @@ function postponeLongBreak () {
   breakPlanner.postponeCurrentBreak()
   log.info('Stretchly: postponing Long break')
   updateTray()
+}
+
+function snoozeAllowed () {
+  return settings.get('snoozeEnabled') &&
+    isWithinSnoozeWindow(settings.get('snoozeStart'), settings.get('snoozeEnd'))
 }
 
 function snoozeMiniBreak () {
@@ -1632,11 +1640,19 @@ ipcMain.on('postpone-long-break', function (event, source = 'button') {
 
 ipcMain.on('snooze-mini-break', function (event, source = 'button') {
   log.info(`Stretchly: snooze requested during Mini break (source: ${source})`)
+  if (!snoozeAllowed()) {
+    log.info('Stretchly: snooze ignored, disabled or outside configured time window')
+    return
+  }
   snoozeMiniBreak()
 })
 
 ipcMain.on('snooze-long-break', function (event, source = 'button') {
   log.info(`Stretchly: snooze requested during Long break (source: ${source})`)
+  if (!snoozeAllowed()) {
+    log.info('Stretchly: snooze ignored, disabled or outside configured time window')
+    return
+  }
   snoozeLongBreak()
 })
 

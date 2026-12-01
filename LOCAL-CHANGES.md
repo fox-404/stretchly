@@ -1,6 +1,6 @@
 # 本地改动说明（fox-404 fork）
 
-基于 v1.22.1（upstream `hovancik/stretchly`）。本文件记录相对 upstream 的四项定制。
+基于 v1.22.1（upstream `hovancik/stretchly`）。本文件记录相对 upstream 的五项定制。
 
 ## 1. 「临时有事，等 5 分钟」按钮（snooze）
 
@@ -15,14 +15,18 @@
 涉及文件与位置：
 - `app/breaksPlanner.js` `snoozeCurrentBreak()`：取消当前 scheduler，按当前休息类型重新计划。
 - `app/main.js`：`snoozeMiniBreak()` / `snoozeLongBreak()`，两个 `ipcMain.on('snooze-*-break')`，
-  `send-*-break-data` 返回值末尾追加 `snoozeEnabled`、`snoozeTime`。
+  `send-*-break-data` 返回值末尾追加 `snoozeEnabled`、`snoozeTime`、`snoozeStart`、`snoozeEnd`、
+  `snoozeStyle`；IPC 处理器也会再次校验可用时段。
 - `app/utils/context-bridge-exposers.js`：`window.breaks.snoozeBreak()`。
 - `app/miniBreak.html` / `app/longBreak.html`：`<a id="snooze">`。
 - `app/miniBreak-renderer.js` / `app/longBreak-renderer.js`：解构新参数、绑定点击、
-  非 manualAwait 阶段按 `snoozeEnabled` 显示按钮。
-- 设置项：`snoozeEnabled`（默认 true）、`snoozeTime`（默认 300000ms = 5 分钟）。
-  `preferences.html` schedule 页有开关和说明；翻译见 `break.snooze`、
-  `preferences.schedule.enableSnooze`、`preferences.schedule.snoozeInfo`。
+  非 manualAwait 阶段按 `snoozeEnabled` 和当前时间显示按钮。
+- 设置项：`snoozeEnabled`（默认 true）、`snoozeTime`（默认 300000ms = 5 分钟）、
+  `snoozeStyle`（默认 `icon` 仅时钟图标，可选 `icon-text` / `text`）、
+  `snoozeStart` / `snoozeEnd`（默认 `08:30` / `18:00`，起止相同表示全天可用）。
+  `preferences.html` schedule 页有开关、样式下拉框和时段输入；翻译见 `break.snooze`、
+  `preferences.schedule.enableSnooze`、`snoozeInfo` 及 `snoozeStyle*` / `snoozeWindow*` 键。
+- 时钟图标：`app/images/breaks/break-snooze-clock.svg`。
 
 ## 2. 休息时隐藏倒计时
 
@@ -60,11 +64,11 @@
 
 ## 本地仓库说明
 
-- 本地历史由 zip 初始化，与 GitHub fork（`fox-404/stretchly`）的历史不相关，
-  直接 `git push` 会被拒绝。需要推送时先与远程协调（fetch 后 rebase/合并，或重建分支历史）。
+- 本地历史最初由 zip 初始化，已通过 `git rebase --onto origin/trunk <zip-root> trunk`
+  桥接到 GitHub fork（`fox-404/stretchly`）的上游历史，可直接推送。
 - 前三项新增键只补了 `en.json` 与 `zh-CN.json`，其余语言回退英文；第四项删除的键已从全部 52 个语言文件移除。
 - 运行方式：复用 `C:\Program Files\Stretchly` 的运行时，把改过的 `app` 挂为 `resources/app`，
   不需要下载 Electron 二进制。可运行目录：`C:\Users\fox\WorkBuddy\2026-11-30-10-32-30\stretchly-run`。
-- `app/main.js` 顶部增加了 `STRETCHLY_USER_DATA_DIR` 环境变量支持：仅当设置该变量时覆盖 userData 路径，
-  用于与已安装的 Stretchly 并行运行、避开单实例锁；不设置时行为与原版完全一致。
+- `app/main.js` 顶部增加了 userData 隔离：优先用 `STRETCHLY_USER_DATA_DIR`，否则在独立运行目录
+  （exe 目录下存在 `Stretchly.exe`）时自动使用该目录下的 `user-data`；源码目录运行保持原行为。
 - 启动前必须确保 `ELECTRON_RUN_AS_NODE` 未设置，否则 Electron 会退化成 Node 而不加载界面。

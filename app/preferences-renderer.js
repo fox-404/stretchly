@@ -163,6 +163,22 @@ window.onload = async (e) => {
       }
     }
 
+    document.querySelector('#snoozeStyle').value = settings.snoozeStyle || 'icon'
+    if (attachEvents) {
+      document.querySelector('#snoozeStyle').onchange = (event) => {
+        window.settings.saveSetting('snoozeStyle', event.target.value)
+      }
+    }
+
+    document.querySelectorAll('input[type="time"]').forEach(input => {
+      input.value = settings[input.name] || ''
+      if (attachEvents) {
+        input.onchange = (event) => {
+          window.settings.saveSetting(input.name, event.target.value)
+        }
+      }
+    })
+
     document.querySelectorAll('input[type="range"]').forEach(async range => {
       const divisor = range.dataset.divisor
       const output = range.closest('div').querySelector('output')

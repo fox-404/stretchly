@@ -290,6 +290,23 @@
       <label data-i18next="preferences.schedule.enableSnooze" for="enableSnooze"></label>
       <p data-i18next="preferences.schedule.snoozeInfo"></p>
     </div>
+    <div>
+      <label data-i18next="preferences.schedule.snoozeStyle" for="snoozeStyle" data-same-width-label></label>
+      <div class="has-select">
+        <select name="snoozeStyle" id="snoozeStyle">
+          <option value="icon" data-i18next="preferences.schedule.snoozeStyleIcon"></option>
+          <option value="icon-text" data-i18next="preferences.schedule.snoozeStyleIconText"></option>
+          <option value="text" data-i18next="preferences.schedule.snoozeStyleText"></option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label data-i18next="preferences.schedule.snoozeWindow" for="snoozeStart" data-same-width-label></label>
+      <input type="time" id="snoozeStart" name="snoozeStart" step="60">
+      <span data-i18next="preferences.schedule.snoozeWindowTo"></span>
+      <input type="time" id="snoozeEnd" name="snoozeEnd" step="60">
+      <p data-i18next="preferences.schedule.snoozeWindowInfo"></p>
+    </div>
   </div>
   <div class="theme hidden">
     <div>

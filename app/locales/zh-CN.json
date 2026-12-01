@@ -69,7 +69,14 @@
       "enableStrictLong": "启用「休息」的严格模式",
       "cantDisableBoth": "不能同时停用两种休息类型",
       "enableSnooze": "启用「临时有事」按钮（等待5分钟）",
-      "snoozeInfo": "休息时显示一个按钮，可暂停5分钟后重新休息，可重复使用。"
+      "snoozeInfo": "休息时显示一个按钮，可暂停5分钟后重新休息，可重复使用。",
+      "snoozeStyle": "按钮样式：",
+      "snoozeStyleIcon": "仅时钟图标",
+      "snoozeStyleIconText": "图标+文字",
+      "snoozeStyleText": "仅文字",
+      "snoozeWindow": "可用时段：",
+      "snoozeWindowTo": "至",
+      "snoozeWindowInfo": "仅在该每日时段内显示按钮；起止时间相同表示全天可用。"
     },
     "theme": {
       "appearance": "外观：",

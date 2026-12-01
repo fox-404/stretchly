@@ -175,3 +175,21 @@ body[dir=rtl] #snooze img {
 .ffffff:not(.has-background-image) #snooze:hover img {
   filter: hue-rotate(359deg) brightness(101%) contrast(103%);
 }
+
+/* 样式可选：默认仅时钟图标；也可选 图标+文字 / 仅文字 */
+#snooze > .snooze-label {
+  display: none;
+}
+#snooze.snooze-icon-text > .snooze-label,
+#snooze.snooze-text > .snooze-label {
+  display: inline;
+}
+#snooze.snooze-icon img {
+  padding-left: 0;
+}
+body[dir=rtl] #snooze.snooze-icon img {
+  padding-right: 0;
+}
+#snooze.snooze-text img {
+  display: none;
+}

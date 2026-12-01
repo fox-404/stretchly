@@ -2,12 +2,14 @@ import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import applyBreakBackground from './utils/breakBackground.js'
 import createRunOnce from './utils/runOnce.js'
+import { isWithinSnoozeWindow } from './utils/snoozeWindow.js'
 import './platform.js'
 
 window.onload = async (event) => {
   const [idea, started, duration, strictMode, postpone,
     postponePercent, backgroundColor, danger, breakHealthMode, backgroundImage,
-    snoozeEnabled] = await window.breaks.getBreakData()
+    snoozeEnabled, , snoozeStart, snoozeEnd,
+    snoozeStyle] = await window.breaks.getBreakData()
 
   applyBreakBackground(backgroundImage)
 
@@ -39,6 +41,10 @@ window.onload = async (event) => {
   document.querySelector('#postpone').onclick = runOnce(() => window.breaks.postponeBreak())
 
   document.querySelector('#snooze').onclick = runOnce(() => window.breaks.snoozeBreak())
+
+  const snoozeButton = document.querySelector('#snooze')
+  snoozeButton.classList.add(`snooze-${['icon', 'icon-text', 'text'].includes(snoozeStyle) ? snoozeStyle : 'icon'}`)
+  snoozeButton.title = await window.i18next.t('break.snooze')
 
   document.querySelector('.long-break-idea').innerHTML = window.breaks.sanitizeIdea(idea[0])
   document.querySelector('.long-break-text').innerHTML = window.breaks.sanitizeIdea(idea[1])
@@ -112,7 +118,7 @@ window.onload = async (event) => {
         } else {
           closeElement.classList.add('hidden')
         }
-        if (snoozeEnabled) {
+        if (snoozeEnabled && isWithinSnoozeWindow(snoozeStart, snoozeEnd)) {
           snoozeElement.classList.remove('hidden')
         } else {
           snoozeElement.classList.add('hidden')
