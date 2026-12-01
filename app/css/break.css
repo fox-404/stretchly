@@ -141,3 +141,37 @@ body[dir=rtl] .breaks > :nth-child(2) > a img {
   position: absolute;
   right: 12px;
 }
+
+/* 「临时有事，5 分钟后再休息」：独立放右上角，缩小显示，不与主按钮挤在一起 */
+#snooze {
+  position: absolute;
+  bottom: auto;
+  top: 14px;
+  right: 16px;
+  font-size: 13px;
+  line-height: 13px;
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+#snooze:hover {
+  opacity: 1;
+}
+#snooze img {
+  height: 14px;
+  width: 14px;
+  padding-left: 6px;
+}
+body[dir=rtl] #snooze {
+  right: auto;
+  left: 16px;
+}
+body[dir=rtl] #snooze img {
+  padding-left: 0;
+  padding-right: 6px;
+}
+.ffffff:not(.has-background-image) #snooze img {
+  filter: hue-rotate(288deg) brightness(102%) contrast(102%);
+}
+.ffffff:not(.has-background-image) #snooze:hover img {
+  filter: hue-rotate(359deg) brightness(101%) contrast(103%);
+}
