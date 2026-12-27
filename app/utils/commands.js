@@ -1,5 +1,9 @@
 import { UntilMorning } from './untilMorning.js'
 import log from 'electron-log/main.js'
+import { app } from 'electron'
+import { randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 
 const allOptions = {
   title: {
@@ -42,6 +46,51 @@ const allOptions = {
     short: '-o',
     description: 'Write exported events to this file',
     withValue: true
+  },
+  format: {
+    long: '--format',
+    description: 'Events export format: contract (default, growth system schema) or legacy',
+    withValue: true
+  },
+  apply: {
+    long: '--apply',
+    description: 'Execute an authorized growth control command (pause|resume|postpone|set_rhythm)',
+    withValue: true
+  },
+  payload: {
+    long: '--payload',
+    description: 'JSON payload for the growth control command',
+    withValue: true
+  },
+  restore: {
+    long: '--restore',
+    description: 'Restore the rhythm configuration for a receipt ID',
+    withValue: true
+  },
+  grant: {
+    long: '--grant',
+    description: 'Grant growth control permission for an action (e.g. command.pause or *)',
+    withValue: true
+  },
+  revoke: {
+    long: '--revoke',
+    description: 'Revoke a growth control permission by grant ID',
+    withValue: true
+  },
+  expires: {
+    long: '--expires',
+    description: 'Expiration time in UTC milliseconds for a permission grant',
+    withValue: true
+  },
+  list: {
+    long: '--list',
+    description: 'List growth control permission grants',
+    withValue: false
+  },
+  receipts: {
+    long: '--receipts',
+    description: 'List growth control execution receipts',
+    withValue: false
   }
 }
 
@@ -56,8 +105,16 @@ const allCommands = {
     description: 'Show location of logs file'
   },
   events: {
-    description: 'Export local break and pause events',
-    options: [allOptions.since, allOptions.output]
+    description: 'Export local break and pause events (growth system contract by default)',
+    options: [allOptions.since, allOptions.output, allOptions.format]
+  },
+  control: {
+    description: 'Authorized growth control commands and receipts',
+    options: [
+      allOptions.apply, allOptions.payload, allOptions.restore,
+      allOptions.grant, allOptions.revoke, allOptions.expires,
+      allOptions.list, allOptions.receipts
+    ]
   },
   reset: {
     description: 'Reset breaks'
@@ -152,6 +209,14 @@ const allExamples = [{
 {
   cmd: 'stretchly events --since 2026-12-01T00:00:00Z --output growth-events.json',
   description: 'Export local events from the specified date'
+},
+{
+  cmd: 'stretchly control --grant command.pause --expires 1790000000000',
+  description: 'Grant temporary permission for a growth control command'
+},
+{
+  cmd: 'stretchly control --apply pause --payload "{\\"durationMs\\":60000}"',
+  description: 'Execute an authorized growth control command and print a receipt'
 }]
 
 // Parse cmd line, check if valid and put variables in a dedicated object
@@ -231,6 +296,15 @@ class Command {
 
       case 'logs':
         this.logs()
+        break
+
+      case 'control':
+        if (!this.isFirstInstance) {
+          const response = runGrowthControlRequest(this.options)
+          if (response) console.log(JSON.stringify(response))
+        } else {
+          log.info(`Stretchly: forwarding command '${this.command}' to the main instance`)
+        }
         break
 
       default:
@@ -357,5 +431,46 @@ function parseDuration (input) {
 }
 
 const minToMs = 60000
+
+function growthControlDir () {
+  if (process.env.STRETCHLY_USER_DATA_DIR) return process.env.STRETCHLY_USER_DATA_DIR
+  try {
+    const appPath = app?.getAppPath?.()
+    if (appPath) {
+      const installDir = dirname(dirname(appPath))
+      if (existsSync(join(installDir, 'Stretchly.exe'))) return join(installDir, 'user-data')
+    }
+  } catch {}
+  return null
+}
+
+function runGrowthControlRequest (options = {}) {
+  const dir = growthControlDir()
+  if (!dir) return { status: 'failed', reason: '无法确定 Stretchly 用户数据目录' }
+  mkdirSync(dir, { recursive: true })
+  const requestId = randomUUID()
+  const tmpFile = join(dir, `growth-control-request-${requestId}.tmp`)
+  const requestFile = join(dir, 'growth-control-request.json')
+  const responseFile = join(dir, 'growth-control-response.json')
+  try { unlinkSync(responseFile) } catch {}
+  writeFileSync(tmpFile, JSON.stringify({ requestId, options }), 'utf8')
+  renameSync(tmpFile, requestFile)
+  const end = Date.now() + 8000
+  const waitBuffer = new Int32Array(new SharedArrayBuffer(4))
+  while (Date.now() < end) {
+    if (existsSync(responseFile)) {
+      try {
+        const payload = JSON.parse(readFileSync(responseFile, 'utf8'))
+        if (payload?.requestId === requestId) {
+          try { unlinkSync(responseFile) } catch {}
+          return payload.response
+        }
+      } catch {}
+    }
+    Atomics.wait(waitBuffer, 0, 0, 50)
+  }
+  try { unlinkSync(responseFile) } catch {}
+  return { status: 'failed', reason: '等待 Stretchly 主实例响应超时' }
+}
 
 export default Command

@@ -11,8 +11,8 @@
 >   Version checking and preferences sync removed; CSP `connect-src` set to `'none'`.
 > - **轻量优化 / Lightweight tweaks**：休息窗口定时器 100ms → 250ms，按秒写 DOM，降低空闲开销。
 >   Break-window timer changed from 100ms to 250ms with per-second DOM writes.
-> - **个人成长系统集成 / Personal Growth integration**：本地记录并导出带版本的休息与暂停事件，供个人成长系统导入，不包含休息提示文本。
->   Record and export versioned break and pause events locally for the Personal Growth system, without break idea text.
+> - **个人成长系统集成 / Personal Growth integration**：按成长系统契约本地导出带版本的休息与工作事件，并提供默认无授权、带执行回执与到期恢复的节律命令接口；不包含休息提示文本。
+>   Export versioned work/break events locally in the Personal Growth contract, plus an opt-in authorized rhythm control interface with receipts and expiry restore; no break idea text.
 >
 > 完整改动清单见 [LOCAL-CHANGES.md](LOCAL-CHANGES.md)。 / See [LOCAL-CHANGES.md](LOCAL-CHANGES.md) for the full changelog.
 >
@@ -197,7 +197,17 @@ For the local Personal Growth event export, use:
 stretchly events --since 2026-12-01T00:00:00Z --output growth-events.json
 ```
 
-The command writes a versioned JSON snapshot locally. It can also be run without `--since` or `--output`. See [the Personal Growth integration contract](docs/growth-integration.md) for the event schema.
+The command writes a JSON array matching the Personal Growth event contract (`id`, `type`, `plannedUtcMs`, `actualUtcMs`, `version`). It can also be run without `--since` or `--output`; `--format legacy` keeps the older detailed format.
+
+Authorized rhythm control commands (denied by default, with JSON receipts and expiry restore):
+
+```sh
+stretchly control --grant command.pause --expires 1790000000000
+stretchly control --apply pause --payload '{"durationMs":60000}'
+stretchly control --receipts
+```
+
+See [the Personal Growth integration contract](docs/growth-integration.md) for the full event schema and control interface.
 
 ## Preferences
 

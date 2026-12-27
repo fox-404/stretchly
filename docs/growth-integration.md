@@ -1,8 +1,8 @@
 # Personal Growth System Integration
 
-This fork can export a local, versioned event snapshot for the Personal Growth system. Stretchly does not send these events over the network.
+This fork integrates with the Personal Growth system (`fox-404/personal-growth-life-system`) locally. No events or commands are sent over the network.
 
-## Export command
+## 1. Event export (contract v1.0)
 
 When Stretchly is running:
 
@@ -11,40 +11,51 @@ stretchly events --since 2026-12-01T00:00:00Z --output growth-events.json
 ```
 
 - `--since` is optional and accepts an ISO 8601 date/time.
-- `--output` is optional. By default, Stretchly writes `growth-events-export.json` inside its user data directory.
-- A relative output path is resolved from the working directory of the command.
-- If Stretchly is not running, the command exports the journal and reports a stopped current state.
+- `--output` is optional; by default Stretchly writes `growth-events-export.json` inside its user data directory.
+- The command writes a **JSON array** matching `contracts/stretchly-events.schema.json` in the Personal Growth system.
+- Each event has exactly five fields: `id`, `type`, `plannedUtcMs`, `actualUtcMs`, `version` (`"1.0"`).
+- Allowed `type` values: `work_start`, `short_break`, `long_break`, `postpone`, `skip`, `pause`, `resume`, `break_end`.
+- Events are deduplicated by `id` in the export and again by `StretchlyEventAdapter` on import, so repeated exports never double-count.
+- `--format legacy` writes the older detailed object format (with `schemaVersion`, `exportedAt`, `currentState` and internal event types) to `growth-events-legacy.json` for backwards compatibility.
 - The local journal is stored as `growth-events.jsonl` in Stretchly's user data directory.
 
-Existing commands such as `pause`, `resume`, `postpone`, `skip`, and `finish` remain the local control interface. They continue to use Stretchly's existing behavior and restrictions.
+### Internal to contract mapping
 
-## Export format
+| Internal event | Contract `type` |
+|---|---|
+| `work.started` | `work_start` |
+| `break.started` (`mini` / `long`) | `short_break` / `long_break` |
+| `break.postponed`, `break.snoozed` | `postpone` |
+| `break.skipped` | `skip` |
+| `breaks.paused` | `pause` |
+| `breaks.resumed` | `resume` |
+| `break.ended`, `break.manually-finished` | `break_end` |
 
-The export uses schema version 1:
+Internal events outside the contract (for example `breaks.reset`) are kept in the legacy journal but omitted from the contract array. Exports never include break idea text, window titles, input, screenshots or settings snapshots.
 
-```json
-{
-  "schemaVersion": 1,
-  "exportedAt": "2026-12-24T12:00:00.000Z",
-  "events": [
-    {
-      "schemaVersion": 1,
-      "eventId": "unique-event-id",
-      "occurredAt": "2026-12-24T11:30:00.000Z",
-      "type": "break.started",
-      "breakType": "mini",
-      "durationMs": 20000,
-      "source": "stretchly"
-    }
-  ],
-  "currentState": {
-    "running": true,
-    "breaksPaused": false,
-    "activeBreak": null
-  }
-}
+## 2. Authorized rhythm control (Issue P14 / P15)
+
+Stretchly exposes a local control interface with an explicit permission gate. **By default no command is authorized**; unauthorized calls return a `denied` receipt and never mutate state.
+
+```sh
+# Manage grants (action: command.pause / command.resume / command.postpone / command.set_rhythm / *)
+stretchly control --grant command.pause --expires 1790000000000
+stretchly control --list
+stretchly control --revoke <grantId>
+
+# Execute a command and print its JSON receipt on stdout
+stretchly control --apply pause --payload '{"durationMs":60000}'
+stretchly control --apply resume
+stretchly control --apply postpone
+stretchly control --apply set_rhythm --payload '{"expiresUtcMs":1790000000000,"miniBreakInterval":2100000}'
+
+# Restore a rhythm configuration by its receipt ID, or inspect receipts
+stretchly control --restore <receiptId>
+stretchly control --receipts
 ```
 
-The event types include `break.started`, `break.ended`, `break.postponed`, `break.snoozed`, `break.skipped`, `break.manually-finished`, `breaks.paused`, `breaks.resumed`, and `breaks.reset`. Events record the source and break type when available.
-
-The journal excludes break idea text, window titles, input, screenshots and settings snapshots. Importers should deduplicate by `eventId`, retain the schema version and treat event times as UTC.
+- Every `apply` produces a receipt in `growth-receipts.jsonl` with `receiptId`, `command`, `status` (`executed` / `denied` / `failed`), `reason`, `requestedUtcMs`, `executedUtcMs`, `expiresUtcMs`, `restoredUtcMs`.
+- `set_rhythm` **requires** `expiresUtcMs` (future UTC milliseconds) and at least one allowed rhythm setting (`miniBreakInterval`, `miniBreakDuration`, `longBreakInterval`, `longBreakDuration`, `snoozeEnabled`, `snoozeStyle`, `snoozeStart`, `snoozeEnd`, `hideCountdown`). Original values are snapshotted in `growth-rhythm.json`.
+- When `expiresUtcMs` is reached (including after an app restart), Stretchly automatically restores the original settings and appends a `restored` record. `restore` is idempotent for a given receipt ID.
+- The CLI communicates with the running instance through an atomic local request/response file pair in the user data directory, so `IStretchlyControl.Apply(command, payload)` / `Restore(receiptId)` can consume the printed JSON receipt directly.
+- Stretchly enforces its own authorization gate in addition to `StretchlyCommandGateway`'s permission gate; revocation takes effect immediately.

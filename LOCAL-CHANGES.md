@@ -62,14 +62,25 @@
 保留：`shell.openExternal` 打开的官网/赞助/issue 链接（由系统浏览器处理，不产生本应用网络请求）、
 本地音效与本地图片加载。
 
-## 5. 个人成长系统本地事件导出
+## 5. 个人成长系统本地事件导出（契约 v1.0）
 
-- 新增 `stretchly events` CLI 命令，可按 ISO 8601 起始时间导出本地事件快照。
-- 在 userData 内追加保存 JSONL 事件，事件包含 schema 版本、稳定事件 ID、UTC 时间、类型、休息类型和来源。
-- 记录休息开始/结束、延后、snooze、跳过、手动完成、暂停、恢复和重置。
-- 导出同时包含当前暂停和休息状态。默认写入 userData/growth-events-export.json，也可通过 `--output` 指定路径。
+- 新增 `stretchly events` CLI 命令，可按 ISO 8601 起始时间导出本地事件；默认输出严格匹配
+  成长系统 `contracts/stretchly-events.schema.json` 的 JSON 数组（`id`/`type`/`plannedUtcMs`/
+  `actualUtcMs`/`version`，8 类事件，按 id 去重）；`--format legacy` 保留旧的详细对象格式。
+- 在 userData 内追加保存 JSONL 事件，新增 `work.started` 埋点与 `plannedUtcMs` 计划时间。
 - 导出不包含休息想法正文、窗口标题、键盘输入、截图或设置快照。
-- 契约说明见 [docs/growth-integration.md](docs/growth-integration.md)。
+- 契约说明与内部事件映射见 [docs/growth-integration.md](docs/growth-integration.md)。
+
+## 6. 受权限控制的节律命令与执行回执（Issue P14 / P15）
+
+- 新增 `stretchly control` CLI 与本地请求/响应机制：默认无任何授权，
+  `--grant` / `--revoke` / `--list` 管理授权，`--apply` 执行命令并输出 JSON 回执，
+  `--restore` / `--receipts` 处理恢复与回执查询。
+- 支持 `pause`、`resume`、`postpone`、`set_rhythm`；每次命令都记录
+  `growth-receipts.jsonl`（含回执 ID、状态、失败原因、执行与恢复时间）。
+- `set_rhythm` 必须提供未来 `expiresUtcMs`，保存原设置快照到 `growth-rhythm.json`，
+  到期（含重启后）自动恢复原配置并记录恢复回执；`restore` 幂等。
+- 新增 `app/utils/growthContract.js`、`app/utils/growthControl.js` 与对应 vitest 单测。
 
 ## 本地仓库说明
 

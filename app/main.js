@@ -4,7 +4,7 @@ import {
   powerMonitor
 } from 'electron'
 import { EventEmitter } from 'node:events'
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'node:fs'
 import { dirname, join, resolve } from 'path'
 import { resolveLocalImage } from './utils/imageResolver.js'
 import BackgroundImages from './utils/backgroundImage.js'
@@ -28,6 +28,7 @@ import { UntilMorning } from './utils/untilMorning.js'
 import AutostartManager from './utils/autostartManager.js'
 import Command from './utils/commands.js'
 import EventJournal from './utils/eventJournal.js'
+import { GrowthControl, RHYTHM_SETTINGS, writeControlOutput } from './utils/growthControl.js'
 import { registerBreakShortcuts } from './utils/breakShortcuts.js'
 import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
@@ -107,7 +108,10 @@ let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
 let settings
-let eventJournal = new EventJournal(app.getPath('userData'))
+let eventJournal = null
+let growthControl = null
+let rhythmExpirationTimer = null
+let growthControlWatcherStarted = false
 let pausedForSuspendOrLock = false
 let nextIdea = null
 let lastBreak = null
@@ -244,6 +248,10 @@ if (!gotTheLock) {
         exportGrowthEvents(cmd, getGrowthState(), workingDirectory)
         break
 
+      case 'control':
+        // Handled via the local request/response watcher so the CLI receives the JSON receipt.
+        break
+
       case 'pause': {
         log.info('Stretchly: pause Breaks (requested by second instance)')
         const duration = cmd.durationToMs(settings)
@@ -265,9 +273,15 @@ if (!gotTheLock) {
 }
 
 app.on('ready', () => {
-  if (gotTheLock && startupCommand.command === 'events' && startupCommand.hasSupportedCommand) {
+  if (gotTheLock && startupCommand.hasSupportedCommand &&
+      (startupCommand.command === 'events' || startupCommand.command === 'control')) {
     eventJournal = new EventJournal(app.getPath('userData'))
-    exportGrowthEvents(startupCommand, { running: false, breaksPaused: false, activeBreak: null })
+    growthControl = new GrowthControl(app.getPath('userData'))
+    if (startupCommand.command === 'events') {
+      exportGrowthEvents(startupCommand, { running: false, breaksPaused: false, activeBreak: null })
+    } else {
+      handleControlCommand(startupCommand, { runningInstance: false })
+    }
     app.exit(0)
     return
   }
@@ -302,9 +316,8 @@ async function initialize (isAppStart = true) {
   // TODO maybe we should not reinitialize but handle everything when we save new values for preferences
   log.info(`Stretchly: ${isAppStart ? '' : 're'}initializing...`)
   EventEmitter.setMaxListeners(200) // for watching Store changes
-  if (!eventJournal) {
-    eventJournal = new EventJournal(app.getPath('userData'))
-  }
+  eventJournal = new EventJournal(app.getPath('userData'))
+  growthControl = new GrowthControl(app.getPath('userData'))
   if (!settings) {
     settings = new Store({
       defaults: defaultSettings,
@@ -602,6 +615,14 @@ async function initialize (isAppStart = true) {
     functions: { pauseBreaks, resumeBreaks, skipToLongBreak, skipToMiniBreak, resetBreaks, startLastBreakAgain }
   })
 
+  syncRhythmExpiration()
+  if (!growthControlWatcherStarted) {
+    startGrowthControlWatcher()
+    growthControlWatcherStarted = true
+  }
+  if (isAppStart) {
+    recordGrowthEvent('work.started', { source: 'stretchly' })
+  }
   updateTray()
 }
 
@@ -1242,6 +1263,9 @@ function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true, source 
   log.info(`Stretchly: finishing Mini break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
     breakPlanner.nextBreak()
+    if (!breakPlanner.isPaused) {
+      recordGrowthEvent('work.started', { source: 'stretchly' })
+    }
   } else {
     breakPlanner.clear()
   }
@@ -1254,6 +1278,9 @@ function finishLongBreak (shouldPlaySound = true, shouldPlanNext = true, source 
   log.info(`Stretchly: finishing Long break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
     breakPlanner.nextBreak()
+    if (!breakPlanner.isPaused) {
+      recordGrowthEvent('work.started', { source: 'stretchly' })
+    }
   } else {
     breakPlanner.clear()
   }
@@ -1408,9 +1435,15 @@ function loadIdeas () {
   miniBreakIdeas = new IdeasLoader(miniBreakIdeasData).ideas()
 }
 
-function recordGrowthEvent (type, details) {
+function recordGrowthEvent (type, details = {}) {
   try {
-    eventJournal?.record(type, details)
+    const scheduler = breakPlanner?.scheduler
+    const planned = scheduler ? scheduler.now + scheduler.delay : undefined
+    const payload = { ...details }
+    if (payload.plannedUtcMs === undefined && Number.isFinite(planned)) {
+      payload.plannedUtcMs = planned
+    }
+    eventJournal?.record(type, payload)
   } catch (error) {
     log.error(`Stretchly: failed to record growth event '${type}': ${error.message}`)
   }
@@ -1429,18 +1462,160 @@ function getGrowthState () {
 
 function exportGrowthEvents (command, currentState, workingDirectory = process.cwd()) {
   try {
-    const since = command.options.since
-    const exportData = {
-      ...eventJournal.export({ since }),
-      currentState
-    }
-    const outputPath = resolve(workingDirectory, command.options.output || join(app.getPath('userData'), 'growth-events-export.json'))
+    const options = command.options || {}
+    const format = options.format === 'legacy' ? 'legacy' : 'contract'
+    const payload = format === 'contract'
+      ? eventJournal.exportContract({ since: options.since })
+      : { ...eventJournal.export({ since: options.since }), currentState }
+    const defaultName = format === 'contract'
+      ? 'growth-events-export.json'
+      : 'growth-events-legacy.json'
+    const outputPath = resolve(workingDirectory, options.output || join(app.getPath('userData'), defaultName))
     mkdirSync(dirname(outputPath), { recursive: true })
-    writeFileSync(outputPath, `${JSON.stringify(exportData, null, 2)}\n`, 'utf8')
-    log.info(`Stretchly: exported ${exportData.events.length} growth events to ${outputPath}`)
+    writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+    log.info(`Stretchly: exported ${payload.length ?? payload.events.length} growth events (${format}) to ${outputPath}`)
   } catch (error) {
     log.error(`Stretchly: failed to export growth events: ${error.message}`)
   }
+}
+
+function executeGrowthCommand (command, payload, receipt) {
+  const source = 'growth-control'
+  switch (command) {
+    case 'pause': {
+      const duration = Number(payload.durationMs)
+      const ms = Number.isFinite(duration) && duration > 0 ? duration : 1
+      pauseBreaks(ms, source)
+      return { ok: true, reason: ms > 1 ? `已暂停休息 ${ms}ms` : '已暂停休息至手动恢复' }
+    }
+    case 'resume':
+      if (!breakPlanner?.isPaused) return { ok: true, reason: '当前未处于暂停状态' }
+      resumeBreaks(false, source)
+      return { ok: true, reason: '已恢复休息' }
+    case 'postpone': {
+      const reference = breakPlanner?.scheduler?.reference
+      if (reference === 'finishMiniBreak') {
+        postponeMiniBreak(source)
+        return { ok: true, reason: '已延后当前小休息' }
+      }
+      if (reference === 'finishLongBreak') {
+        postponeLongBreak(source)
+        return { ok: true, reason: '已延后当前长休息' }
+      }
+      return { ok: false, reason: '当前没有进行中的休息，无法延后' }
+    }
+    case 'set_rhythm': {
+      const originalSettings = {}
+      const appliedSettings = {}
+      for (const key of RHYTHM_SETTINGS) {
+        if (payload.settings[key] !== undefined) {
+          originalSettings[key] = settings.get(key)
+          appliedSettings[key] = payload.settings[key]
+          settings.set(key, payload.settings[key])
+        }
+      }
+      return {
+        ok: true,
+        reason: `已应用节律配置，有效期至 ${new Date(receipt.expiresUtcMs).toISOString()}`,
+        originalSettings,
+        appliedSettings
+      }
+    }
+    default:
+      return { ok: false, reason: `不支持的命令：${command}` }
+  }
+}
+
+function restoreGrowthRhythm (originalSettings) {
+  for (const [key, value] of Object.entries(originalSettings || {})) {
+    if (RHYTHM_SETTINGS.includes(key) && value !== undefined) {
+      settings.set(key, value)
+    }
+  }
+  log.info('Stretchly: restored growth rhythm settings')
+  updateTray()
+}
+
+function syncRhythmExpiration () {
+  if (rhythmExpirationTimer) {
+    clearTimeout(rhythmExpirationTimer)
+    rhythmExpirationTimer = null
+  }
+  const rhythm = growthControl?.getRhythm()
+  if (!rhythm || rhythm.restoredUtcMs || !Number.isFinite(Number(rhythm.expiresUtcMs))) return
+  const delay = Math.max(0, Number(rhythm.expiresUtcMs) - Date.now())
+  rhythmExpirationTimer = setTimeout(() => {
+    const record = growthControl.restoreIfExpired(restoreGrowthRhythm)
+    if (record) log.info(`Stretchly: growth rhythm expiration: ${record.status}`)
+    syncRhythmExpiration()
+  }, Math.min(delay, 2147483647))
+}
+
+function handleControlCommand (cmd, { runningInstance }) {
+  const options = cmd.options || {}
+  try {
+    if (options.list) {
+      return writeControlOutput({ grants: growthControl.listGrants() })
+    }
+    if (options.receipts) {
+      return writeControlOutput({ receipts: growthControl.listReceipts() })
+    }
+    if (options.grant) {
+      const expires = options.expires !== undefined ? Number(options.expires) : null
+      return writeControlOutput({ status: 'granted', grant: growthControl.grant(options.grant, { expiresUtcMs: expires }) })
+    }
+    if (options.revoke) {
+      return writeControlOutput(growthControl.revoke(options.revoke))
+    }
+    if (options.restore) {
+      if (!runningInstance) {
+        return writeControlOutput({ status: 'failed', reason: 'Stretchly 主实例未运行，无法恢复节律配置' })
+      }
+      const receipt = growthControl.restore(options.restore, restoreGrowthRhythm)
+      syncRhythmExpiration()
+      return writeControlOutput(receipt)
+    }
+    if (options.apply) {
+      if (!runningInstance) {
+        return writeControlOutput(growthControl.apply(options.apply, options.payload,
+          () => ({ ok: false, reason: 'Stretchly 主实例未运行' })))
+      }
+      const receipt = growthControl.apply(options.apply, options.payload, executeGrowthCommand)
+      syncRhythmExpiration()
+      return writeControlOutput(receipt)
+    }
+    return writeControlOutput({ status: 'failed', reason: '缺少 control 操作参数（--apply / --restore / --grant / --revoke / --list / --receipts）' })
+  } catch (error) {
+    return writeControlOutput({ status: 'failed', reason: error?.message || String(error) })
+  }
+}
+
+function startGrowthControlWatcher () {
+  const requestFile = join(app.getPath('userData'), 'growth-control-request.json')
+  const responseFile = join(app.getPath('userData'), 'growth-control-response.json')
+  setInterval(() => {
+    let requestId = null
+    let response
+    try {
+      if (!existsSync(requestFile)) return
+      const raw = readFileSync(requestFile, 'utf8')
+      const request = JSON.parse(raw)
+      requestId = request?.requestId
+      if (!requestId) return
+      unlinkSync(requestFile)
+      response = handleControlCommand({ options: request.options || {} }, { runningInstance: true })
+    } catch (error) {
+      log.error(`Stretchly: failed to handle growth control request: ${error.message}`)
+      response = { status: 'failed', reason: error?.message || String(error) }
+    }
+    if (requestId) {
+      try {
+        writeFileSync(responseFile, `${JSON.stringify({ requestId, response })}\n`, 'utf8')
+      } catch (error) {
+        log.error(`Stretchly: failed to write growth control response: ${error.message}`)
+      }
+    }
+  }, 100)
 }
 
 function pauseBreaks (milliseconds, source = 'app') {

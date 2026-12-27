@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { toContractEvents } from './growthContract.js'
 
-const allowedFields = new Set(['action', 'breakType', 'durationMs', 'source'])
+const allowedFields = new Set(['action', 'breakType', 'durationMs', 'source', 'plannedUtcMs'])
 
 class EventJournal {
   constructor (userDataPath) {
@@ -64,6 +65,10 @@ class EventJournal {
       exportedAt: new Date().toISOString(),
       events
     }
+  }
+
+  exportContract ({ since } = {}) {
+    return toContractEvents(this.export({ since }).events)
   }
 }
 

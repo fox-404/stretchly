@@ -30,7 +30,7 @@ describe('eventJournal', () => {
     result.events.should.have.length(1)
     result.events[0].eventId.should.equal(event.eventId)
     result.events[0].type.should.equal('break.started')
-    result.events[0].idea.should.equal(undefined)
+    result.events[0].should.not.have.property('idea')
   })
 
   it('filters exported events from the requested date', () => {
