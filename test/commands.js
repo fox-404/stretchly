@@ -34,6 +34,16 @@ describe('commands', () => {
     cmd.options.noskip.should.be.equal(true)
   })
 
+  it('parses an event export command with date and output options', () => {
+    const cmd = new Command(['events', '--since', '2026-12-01T00:00:00Z', '-o', 'growth-events.json'], '1.2.3')
+    cmd.command.should.be.equal('events')
+    cmd.options.should.deep.equal({ since: '2026-12-01T00:00:00Z', output: 'growth-events.json' })
+  })
+
+  it('lists the events export command in help', () => {
+    new Command(['help'], '1.2.3').cmdHelp().should.include('stretchly events')
+  })
+
   it('includes only the specified options in the resulting options object', () => {
     const cmd = new Command(['mini', '-T', 'test'], '1.2.3')
     cmd.options.should.deep.equal({ title: 'test' })
