@@ -1646,7 +1646,7 @@ function getTrayMenuTemplate () {
     }, {
       label: i18next.t('main.resetBreaks'),
       accelerator: settings.get('resetBreaksShortcut') || null,
-      click: resetBreaks
+      click: () => resetBreaks()
     })
   }
 
