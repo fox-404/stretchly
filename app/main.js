@@ -1237,7 +1237,7 @@ const enterMiniBreakManualContinuation = (shouldPlaySound) => enterManualAwaitPh
 const enterLongBreakManualContinuation = (shouldPlaySound) => enterManualAwaitPhase('long', shouldPlaySound)
 
 function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true, source = 'scheduler') {
-  recordGrowthEvent('break.completed', { breakType: 'mini', source })
+  recordGrowthEvent('break.ended', { breakType: 'mini', source })
   miniBreakWins = breakComplete(shouldPlaySound, miniBreakWins, 'mini')
   log.info(`Stretchly: finishing Mini break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
@@ -1249,7 +1249,7 @@ function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true, source 
 }
 
 function finishLongBreak (shouldPlaySound = true, shouldPlanNext = true, source = 'scheduler') {
-  recordGrowthEvent('break.completed', { breakType: 'long', source })
+  recordGrowthEvent('break.ended', { breakType: 'long', source })
   longBreakWins = breakComplete(shouldPlaySound, longBreakWins, 'long')
   log.info(`Stretchly: finishing Long break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
