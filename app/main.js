@@ -4,8 +4,8 @@ import {
   powerMonitor
 } from 'electron'
 import { EventEmitter } from 'node:events'
-import { readFileSync, existsSync, mkdirSync } from 'node:fs'
-import { dirname, join } from 'path'
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'path'
 import { resolveLocalImage } from './utils/imageResolver.js'
 import BackgroundImages from './utils/backgroundImage.js'
 import { resolveLocalAudio } from './utils/audioResolver.js'
@@ -27,6 +27,7 @@ import AppIcon from './utils/appIcon.js'
 import { UntilMorning } from './utils/untilMorning.js'
 import AutostartManager from './utils/autostartManager.js'
 import Command from './utils/commands.js'
+import EventJournal from './utils/eventJournal.js'
 import { registerBreakShortcuts } from './utils/breakShortcuts.js'
 import { pauseMenu } from './utils/pauseMenu.js'
 import defaultSettings from './utils/defaultSettings.js'
@@ -106,6 +107,7 @@ let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
 let settings
+let eventJournal = null
 let pausedForSuspendOrLock = false
 let nextIdea = null
 let lastBreak = null
@@ -132,6 +134,7 @@ if (process.platform === 'win32' && !insideWindowsStore() && app.isPackaged) {
 
 const commandLineArguments = process.argv
   .slice(app.isPackaged ? 1 : 2)
+const startupCommand = new Command(commandLineArguments, app.getVersion())
 
 function readForceX11OnWayland () {
   try {
@@ -171,6 +174,7 @@ if (!gotTheLock) {
     switch (cmd.command) {
       case 'reset':
         log.info('Stretchly: resetting breaks (requested by second instance)')
+        recordGrowthEvent('breaks.reset', { source: 'cli' })
         resetBreaks()
         break
 
@@ -205,13 +209,13 @@ if (!gotTheLock) {
 
       case 'resume':
         log.info('Stretchly: resume Breaks (requested by second instance)')
-        if (breakPlanner.isPaused) resumeBreaks(false)
+        if (breakPlanner.isPaused) resumeBreaks(false, 'cli')
         break
 
       case 'toggle':
         log.info('Stretchly: toggle Breaks (requested by second instance)')
-        if (breakPlanner.isPaused) resumeBreaks(false)
-        else pauseBreaks(1)
+        if (breakPlanner.isPaused) resumeBreaks(false, 'cli')
+        else pauseBreaks(1, 'cli')
         break
 
       case 'postpone':
@@ -237,6 +241,10 @@ if (!gotTheLock) {
         break
       }
 
+      case 'events':
+        exportGrowthEvents(cmd, getGrowthState())
+        break
+
       case 'pause': {
         log.info('Stretchly: pause Breaks (requested by second instance)')
         const duration = cmd.durationToMs(settings)
@@ -245,7 +253,7 @@ if (!gotTheLock) {
           log.error('Stretchly: error when parsing duration to ms because of invalid value')
           return
         }
-        pauseBreaks(duration)
+        pauseBreaks(duration, 'cli')
         break
       }
 
@@ -257,7 +265,15 @@ if (!gotTheLock) {
   })
 }
 
-app.on('ready', initialize)
+app.on('ready', () => {
+  if (gotTheLock && startupCommand.command === 'events' && startupCommand.hasSupportedCommand) {
+    eventJournal = new EventJournal(app.getPath('userData'))
+    exportGrowthEvents(startupCommand, { running: false, breaksPaused: false, activeBreak: null })
+    app.exit(0)
+    return
+  }
+  initialize()
+})
 app.on('window-all-closed', () => {
   // do nothing, so app wont get closed
 })
@@ -287,6 +303,9 @@ async function initialize (isAppStart = true) {
   // TODO maybe we should not reinitialize but handle everything when we save new values for preferences
   log.info(`Stretchly: ${isAppStart ? '' : 're'}initializing...`)
   EventEmitter.setMaxListeners(200) // for watching Store changes
+  if (!eventJournal) {
+    eventJournal = new EventJournal(app.getPath('userData'))
+  }
   if (!settings) {
     settings = new Store({
       defaults: defaultSettings,
@@ -479,7 +498,7 @@ async function initialize (isAppStart = true) {
         return
       }
       decreaseDanger(1)
-      finishMiniBreak(shouldPlaySound, shouldPlanNext)
+      finishMiniBreak(shouldPlaySound, shouldPlanNext, 'manual')
     })
     breakPlanner.on('startLongBreak', () => { startLongBreak() })
     breakPlanner.on('finishLongBreak', (shouldPlaySound, shouldPlanNext) => {
@@ -488,7 +507,7 @@ async function initialize (isAppStart = true) {
         return
       }
       decreaseDanger(2)
-      finishLongBreak(shouldPlaySound, shouldPlanNext)
+      finishLongBreak(shouldPlaySound, shouldPlanNext, 'manual')
     })
     breakPlanner.on('resumeBreaks', () => { resumeBreaks() })
     breakPlanner.on('updateToolTip', function () {
@@ -837,6 +856,7 @@ function startMiniBreak () {
   const idea = nextIdea || (settings.get('ideas') ? miniBreakIdeas.randomElement : [''])
   nextIdea = null
   lastBreak = { type: 'mini', idea }
+  recordGrowthEvent('break.started', { breakType: 'mini', durationMs: breakDuration, source: 'stretchly' })
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -1010,6 +1030,7 @@ function startLongBreak () {
   const idea = nextIdea ? (nextIdea.map((val, index) => val || defaultNextIdea[index])) : defaultNextIdea
   nextIdea = null
   lastBreak = { type: 'long', idea }
+  recordGrowthEvent('break.started', { breakType: 'long', durationMs: breakDuration, source: 'stretchly' })
   const backgroundImage = backgroundImages.nextImage()
 
   if (!settings.get('silentNotifications')) {
@@ -1216,7 +1237,8 @@ function enterManualAwaitPhase (type, shouldPlaySound) {
 const enterMiniBreakManualContinuation = (shouldPlaySound) => enterManualAwaitPhase('mini', shouldPlaySound)
 const enterLongBreakManualContinuation = (shouldPlaySound) => enterManualAwaitPhase('long', shouldPlaySound)
 
-function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true) {
+function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true, source = 'scheduler') {
+  recordGrowthEvent('break.completed', { breakType: 'mini', source })
   miniBreakWins = breakComplete(shouldPlaySound, miniBreakWins, 'mini')
   log.info(`Stretchly: finishing Mini break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
@@ -1227,7 +1249,8 @@ function finishMiniBreak (shouldPlaySound = true, shouldPlanNext = true) {
   updateTray()
 }
 
-function finishLongBreak (shouldPlaySound = true, shouldPlanNext = true) {
+function finishLongBreak (shouldPlaySound = true, shouldPlanNext = true, source = 'scheduler') {
+  recordGrowthEvent('break.completed', { breakType: 'long', source })
   longBreakWins = breakComplete(shouldPlaySound, longBreakWins, 'long')
   log.info(`Stretchly: finishing Long break (shouldPlanNext: ${shouldPlanNext})`)
   if (shouldPlanNext) {
@@ -1238,7 +1261,8 @@ function finishLongBreak (shouldPlaySound = true, shouldPlanNext = true) {
   updateTray()
 }
 
-function postponeMiniBreak () {
+function postponeMiniBreak (source = 'button') {
+  recordGrowthEvent('break.postponed', { breakType: 'mini', source })
   increaseDanger(1)
   miniBreakWins = breakComplete(false, miniBreakWins, 'mini')
   breakPlanner.postponeCurrentBreak()
@@ -1246,7 +1270,8 @@ function postponeMiniBreak () {
   updateTray()
 }
 
-function postponeLongBreak () {
+function postponeLongBreak (source = 'button') {
+  recordGrowthEvent('break.postponed', { breakType: 'long', source })
   increaseDanger(1)
   longBreakWins = breakComplete(false, longBreakWins, 'long')
   breakPlanner.postponeCurrentBreak()
@@ -1259,14 +1284,16 @@ function snoozeAllowed () {
     isWithinSnoozeWindow(settings.get('snoozeStart'), settings.get('snoozeEnd'))
 }
 
-function snoozeMiniBreak () {
+function snoozeMiniBreak (source = 'button') {
+  recordGrowthEvent('break.snoozed', { breakType: 'mini', source })
   miniBreakWins = breakComplete(false, miniBreakWins, 'mini')
   breakPlanner.snoozeCurrentBreak()
   log.info('Stretchly: snoozing Mini break')
   updateTray()
 }
 
-function snoozeLongBreak () {
+function snoozeLongBreak (source = 'button') {
+  recordGrowthEvent('break.snoozed', { breakType: 'long', source })
   longBreakWins = breakComplete(false, longBreakWins, 'long')
   breakPlanner.snoozeCurrentBreak()
   log.info('Stretchly: snoozing Long break')
@@ -1381,25 +1408,68 @@ function loadIdeas () {
   miniBreakIdeas = new IdeasLoader(miniBreakIdeasData).ideas()
 }
 
-function pauseBreaks (milliseconds) {
+function recordGrowthEvent (type, details) {
+  try {
+    eventJournal?.record(type, details)
+  } catch (error) {
+    log.error(`Stretchly: failed to record growth event '${type}': ${error.message}`)
+  }
+}
+
+function getGrowthState () {
+  const activeBreak = miniBreakWins?.length
+    ? 'mini'
+    : (longBreakWins?.length ? 'long' : null)
+  return {
+    running: true,
+    breaksPaused: Boolean(breakPlanner?.isPaused),
+    activeBreak
+  }
+}
+
+function exportGrowthEvents (command, currentState) {
+  try {
+    const since = command.options.since
+    const exportData = {
+      ...eventJournal.export({ since }),
+      currentState
+    }
+    const outputPath = resolve(command.options.output || join(app.getPath('userData'), 'growth-events-export.json'))
+    mkdirSync(dirname(outputPath), { recursive: true })
+    writeFileSync(outputPath, `${JSON.stringify(exportData, null, 2)}\n`, 'utf8')
+    log.info(`Stretchly: exported ${exportData.events.length} growth events to ${outputPath}`)
+  } catch (error) {
+    log.error(`Stretchly: failed to export growth events: ${error.message}`)
+  }
+}
+
+function pauseBreaks (milliseconds, source = 'app') {
+  const wasPaused = breakPlanner.isPaused
   if (miniBreakWins) {
     increaseDanger(1)
-    finishMiniBreak(false)
+    finishMiniBreak(false, true, 'pause')
   }
   if (longBreakWins) {
     increaseDanger(2)
-    finishLongBreak(false)
+    finishLongBreak(false, true, 'pause')
   }
   breakPlanner.pause(milliseconds)
+  if (!wasPaused && breakPlanner.isPaused) {
+    recordGrowthEvent('breaks.paused', { durationMs: milliseconds > 1 ? milliseconds : undefined, source })
+  }
   log.info(`Stretchly: pausing breaks for ${milliseconds}ms`)
   updateTray()
 }
 
-function resumeBreaks (notify = true) {
+function resumeBreaks (notify = true, source = 'app') {
+  const wasPaused = breakPlanner.isPaused
   if (breakPlanner.dndManager.isOnDnd) {
     log.info('Stretchly: not resuming breaks because in Do Not Disturb')
   } else {
     breakPlanner.resume()
+    if (wasPaused && !breakPlanner.isPaused) {
+      recordGrowthEvent('breaks.resumed', { source })
+    }
     log.info('Stretchly: resuming breaks')
     if (notify) {
       showNotification(i18next.t('main.resumingBreaks'))
@@ -1630,12 +1700,12 @@ function showNotification (text) {
 
 ipcMain.on('postpone-mini-break', function (event, source = 'button') {
   log.info(`Stretchly: postponement requested during Mini break (source: ${source})`)
-  postponeMiniBreak()
+  postponeMiniBreak(source)
 })
 
 ipcMain.on('postpone-long-break', function (event, source = 'button') {
   log.info(`Stretchly: postponement requested during Long break (source: ${source})`)
-  postponeLongBreak()
+  postponeLongBreak(source)
 })
 
 ipcMain.on('snooze-mini-break', function (event, source = 'button') {
@@ -1644,7 +1714,7 @@ ipcMain.on('snooze-mini-break', function (event, source = 'button') {
     log.info('Stretchly: snooze ignored, disabled or outside configured time window')
     return
   }
-  snoozeMiniBreak()
+  snoozeMiniBreak(source)
 })
 
 ipcMain.on('snooze-long-break', function (event, source = 'button') {
@@ -1653,27 +1723,31 @@ ipcMain.on('snooze-long-break', function (event, source = 'button') {
     log.info('Stretchly: snooze ignored, disabled or outside configured time window')
     return
   }
-  snoozeLongBreak()
+  snoozeLongBreak(source)
 })
 
 ipcMain.on('finish-mini-break', function (event, shouldPlaySound, manualAwaiting, source = 'button') {
+  const action = manualAwaiting ? 'break.manually-finished' : 'break.skipped'
+  recordGrowthEvent(action, { breakType: 'mini', source })
   log.info(`Stretchly: ${manualAwaiting ? 'finish' : 'skip'} requested during Mini break (source: ${source})`)
   if (manualAwaiting) {
     decreaseDanger(1)
   } else {
     increaseDanger(1)
   }
-  finishMiniBreak(shouldPlaySound)
+  finishMiniBreak(shouldPlaySound, true, source)
 })
 
 ipcMain.on('finish-long-break', function (event, shouldPlaySound, manualAwaiting, source = 'button') {
+  const action = manualAwaiting ? 'break.manually-finished' : 'break.skipped'
+  recordGrowthEvent(action, { breakType: 'long', source })
   log.info(`Stretchly: ${manualAwaiting ? 'finish' : 'skip'} requested during Long break (source: ${source})`)
   if (manualAwaiting) {
     decreaseDanger(2)
   } else {
     increaseDanger(2)
   }
-  finishLongBreak(shouldPlaySound)
+  finishLongBreak(shouldPlaySound, true, source)
 })
 
 ipcMain.on('save-setting', function (event, key, value) {
