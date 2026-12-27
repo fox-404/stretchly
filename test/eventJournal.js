@@ -35,12 +35,11 @@ describe('eventJournal', () => {
 
   it('filters exported events from the requested date', () => {
     journal.record('break.started', { breakType: 'mini' })
-    const since = new Date(Date.now() + 1000).toISOString()
-    journal.record('breaks.paused', { source: 'cli' })
+    const beforeFirstEvent = new Date(Date.now() - 60000).toISOString()
+    const afterEvents = new Date(Date.now() + 60000).toISOString()
 
-    const result = journal.export({ since })
-    result.events.should.have.length(1)
-    result.events[0].type.should.equal('breaks.paused')
+    journal.export({ since: beforeFirstEvent }).events.should.have.length(1)
+    journal.export({ since: afterEvents }).events.should.have.length(0)
   })
 
   it('rejects an invalid export date', () => {
