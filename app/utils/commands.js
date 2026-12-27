@@ -31,6 +31,17 @@ const allOptions = {
     short: '-d',
     description: 'Specify duration for pausing breaks (Pause only) [indefinitely|until-morning|HHhMMm|HHh|MMm|MM]',
     withValue: true
+  },
+  since: {
+    long: '--since',
+    description: 'Export events from this ISO 8601 date and time',
+    withValue: true
+  },
+  output: {
+    long: '--output',
+    short: '-o',
+    description: 'Write exported events to this file',
+    withValue: true
   }
 }
 
@@ -43,6 +54,10 @@ const allCommands = {
   },
   logs: {
     description: 'Show location of logs file'
+  },
+  events: {
+    description: 'Export local break and pause events',
+    options: [allOptions.since, allOptions.output]
   },
   reset: {
     description: 'Reset breaks'
@@ -133,6 +148,10 @@ const allExamples = [{
 {
   cmd: 'stretchly preferences',
   description: 'Open Preferences window'
+},
+{
+  cmd: 'stretchly events --since 2026-12-01T00:00:00Z --output growth-events.json',
+  description: 'Export local events from the specified date'
 }]
 
 // Parse cmd line, check if valid and put variables in a dedicated object
