@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 ### Added
+- Local `stretchly events` export for the Personal Growth system. Break and pause events stay on this device; the export does not include break idea text.
 - `hideSyncPreferences` preference to hide Sync Preferences from the tray menu
 - `breakBackgroundImage` and `breakImageFolder` advanced preferences for random local background images in Mini and Long breaks, loaded at startup with logged fallback on failure
 - `pauseBreaksDurations` advanced preference to customize timed pause options and their shortcuts
