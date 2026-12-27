@@ -107,7 +107,7 @@ let preferencesWin = null
 let welcomeWin = null
 let advancedPreferencesWin = null
 let settings
-let eventJournal = null
+let eventJournal = new EventJournal(app.getPath('userData'))
 let pausedForSuspendOrLock = false
 let nextIdea = null
 let lastBreak = null
@@ -174,8 +174,7 @@ if (!gotTheLock) {
     switch (cmd.command) {
       case 'reset':
         log.info('Stretchly: resetting breaks (requested by second instance)')
-        recordGrowthEvent('breaks.reset', { source: 'cli' })
-        resetBreaks()
+        resetBreaks('cli')
         break
 
       case 'mini': {
@@ -242,7 +241,7 @@ if (!gotTheLock) {
       }
 
       case 'events':
-        exportGrowthEvents(cmd, getGrowthState())
+        exportGrowthEvents(cmd, getGrowthState(), workingDirectory)
         break
 
       case 'pause': {
@@ -1359,7 +1358,8 @@ function startLastBreakAgain () {
   }
 }
 
-function resetBreaks () {
+function resetBreaks (source = 'app') {
+  recordGrowthEvent('breaks.reset', { source })
   if (miniBreakWins) {
     miniBreakWins = breakComplete(false, miniBreakWins)
   }
@@ -1427,14 +1427,14 @@ function getGrowthState () {
   }
 }
 
-function exportGrowthEvents (command, currentState) {
+function exportGrowthEvents (command, currentState, workingDirectory = process.cwd()) {
   try {
     const since = command.options.since
     const exportData = {
       ...eventJournal.export({ since }),
       currentState
     }
-    const outputPath = resolve(command.options.output || join(app.getPath('userData'), 'growth-events-export.json'))
+    const outputPath = resolve(workingDirectory, command.options.output || join(app.getPath('userData'), 'growth-events-export.json'))
     mkdirSync(dirname(outputPath), { recursive: true })
     writeFileSync(outputPath, `${JSON.stringify(exportData, null, 2)}\n`, 'utf8')
     log.info(`Stretchly: exported ${exportData.events.length} growth events to ${outputPath}`)
