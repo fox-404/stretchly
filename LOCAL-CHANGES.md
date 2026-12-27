@@ -62,6 +62,15 @@
 保留：`shell.openExternal` 打开的官网/赞助/issue 链接（由系统浏览器处理，不产生本应用网络请求）、
 本地音效与本地图片加载。
 
+## 5. 个人成长系统本地事件导出
+
+- 新增 `stretchly events` CLI 命令，可按 ISO 8601 起始时间导出本地事件快照。
+- 在 userData 内追加保存 JSONL 事件，事件包含 schema 版本、稳定事件 ID、UTC 时间、类型、休息类型和来源。
+- 记录休息开始/结束、延后、snooze、跳过、手动完成、暂停、恢复和重置。
+- 导出同时包含当前暂停和休息状态。默认写入 userData/growth-events-export.json，也可通过 `--output` 指定路径。
+- 导出不包含休息想法正文、窗口标题、键盘输入、截图或设置快照。
+- 契约说明见 [docs/growth-integration.md](docs/growth-integration.md)。
+
 ## 本地仓库说明
 
 - 本地历史最初由 zip 初始化，已通过 `git rebase --onto origin/trunk <zip-root> trunk`
