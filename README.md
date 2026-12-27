@@ -11,6 +11,8 @@
 >   Version checking and preferences sync removed; CSP `connect-src` set to `'none'`.
 > - **轻量优化 / Lightweight tweaks**：休息窗口定时器 100ms → 250ms，按秒写 DOM，降低空闲开销。
 >   Break-window timer changed from 100ms to 250ms with per-second DOM writes.
+> - **个人成长系统集成 / Personal Growth integration**：本地记录并导出带版本的休息与暂停事件，供个人成长系统导入，不包含休息提示文本。
+>   Record and export versioned break and pause events locally for the Personal Growth system, without break idea text.
 >
 > 完整改动清单见 [LOCAL-CHANGES.md](LOCAL-CHANGES.md)。 / See [LOCAL-CHANGES.md](LOCAL-CHANGES.md) for the full changelog.
 >
@@ -188,6 +190,14 @@ When a Stretchly instance is running, the `stretchly` command can be use to inte
 The Stretchly setup file from GitHub Releases adds `stretchly` to PATH on Windows, so you can run commands from a new terminal without specifying the full executable path.
 
 Type `stretchly help` to get a list of all commands and options available as well as some examples.
+
+For the local Personal Growth event export, use:
+
+```sh
+stretchly events --since 2026-12-01T00:00:00Z --output growth-events.json
+```
+
+The command writes a versioned JSON snapshot locally. It can also be run without `--since` or `--output`. See [the Personal Growth integration contract](docs/growth-integration.md) for the event schema.
 
 ## Preferences
 
