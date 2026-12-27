@@ -45,6 +45,6 @@ The export uses schema version 1:
 }
 ```
 
-The event types include `break.started`, `break.completed`, `break.postponed`, `break.snoozed`, `break.skipped`, `break.manually-finished`, `breaks.paused`, `breaks.resumed`, and `breaks.reset`. Events record the source and break type when available.
+The event types include `break.started`, `break.ended`, `break.postponed`, `break.snoozed`, `break.skipped`, `break.manually-finished`, `breaks.paused`, `breaks.resumed`, and `breaks.reset`. Events record the source and break type when available.
 
 The journal excludes break idea text, window titles, input, screenshots and settings snapshots. Importers should deduplicate by `eventId`, retain the schema version and treat event times as UTC.
